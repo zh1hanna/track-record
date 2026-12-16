@@ -122,21 +122,52 @@ td.nowrap { white-space: nowrap; }
 .seg button { padding: .5rem 1rem; border-radius: .25rem; font-size: .875rem; line-height: 1.25rem; font-weight: 600; color: var(--muted-foreground); }
 .seg button[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); }
 .phone {
-  max-width: 24rem; margin: 0 auto; padding: 1.5rem; border-radius: 1rem;
-  background: var(--phone); color: var(--phone-foreground);
-  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+  --ph: #19150f; --ph-line: #3a332a; --ph-ink: #f4efe6; --ph-dim: #a59c8e; --amber: #dc9530;
+  max-width: 24rem; margin: 0 auto; padding: 1.5rem 1.5rem 1.75rem; border-radius: 2rem;
+  background: var(--ph); color: var(--ph-ink);
+  box-shadow: 0 20px 40px -12px rgb(0 0 0 / .3);
+  display: flex; flex-direction: column; min-height: 40.5rem;
 }
-.art { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--phone-muted); font-size: .875rem; opacity: .7; }
-.track { margin-top: 1.25rem; display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
-.track-title { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
-.track-artist { font-size: .875rem; line-height: 1.25rem; opacity: .7; }
-.pill { display: inline-block; padding: .25rem .75rem; border-radius: 9999px; background: var(--label); color: var(--label-foreground); font-size: .75rem; line-height: 1rem; font-weight: 600; }
-.label-b { margin-top: .75rem; padding: .5rem .75rem; border: 1px solid var(--label); border-radius: calc(var(--radius) - 2px); font-size: .875rem; line-height: 1.25rem; opacity: .8; }
-.label-c { margin-top: .75rem; font-size: .875rem; line-height: 1.25rem; opacity: .8; }
-.progress { margin-top: 1.25rem; height: .25rem; border-radius: 9999px; background: var(--phone-muted); }
-.progress > div { width: 33.333%; height: 100%; border-radius: 9999px; background: var(--phone-foreground); }
-.controls { margin-top: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 2rem; font-size: 1.5rem; }
-.play { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: var(--phone-foreground); color: var(--phone); }
+.art { display: block; width: 78%; aspect-ratio: 1; margin: 0 auto; border-radius: .75rem; }
+.track { margin-top: 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.track-title { font-size: 1.375rem; line-height: 1.75rem; font-weight: 600; }
+.track-artist { margin-top: .25rem; font-size: 1rem; color: var(--ph-dim); }
+.pill { flex: none; padding: .3rem .7rem; border-radius: 9999px; background: var(--amber); color: #1d1408; font-size: .8125rem; line-height: 1rem; font-weight: 600; white-space: nowrap; }
+.breakdown { margin-top: 1rem; padding: .625rem .75rem; border: 1px solid var(--ph-line); border-radius: .75rem; font-size: .9375rem; }
+.breakdown > div { display: flex; align-items: center; justify-content: space-between; padding: .125rem 0; }
+.tag-ai, .tag-human { padding: .05rem .5rem; border-radius: 9999px; font-size: .75rem; font-weight: 600; }
+.tag-ai { background: var(--amber); color: #1d1408; }
+.tag-human { border: 1px solid var(--ph-dim); color: var(--ph-ink); }
+.scale { margin-top: 1rem; font-size: .9375rem; }
+.breakdown, .scale { margin-bottom: 1.5rem; }
+.scale-head { display: flex; justify-content: space-between; }
+.scale-more { color: var(--ph-dim); }
+.scale-bars { margin-top: .625rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; }
+.scale-bars span { height: .375rem; border-radius: 9999px; background: var(--ph-line); }
+.scale-bars span.on { background: var(--amber); }
+.scale-names { margin-top: .375rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem; text-align: center; font-size: .75rem; color: var(--ph-dim); }
+.scale-names .now { color: var(--ph-ink); font-weight: 600; }
+.progress { margin-top: auto; height: .25rem; border-radius: 9999px; background: var(--ph-line); }
+.progress > div { width: 34%; height: 100%; border-radius: 9999px; background: var(--ph-ink); }
+.times { margin-top: .5rem; display: flex; justify-content: space-between; font-size: .75rem; color: var(--ph-dim); }
+.controls { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 2.75rem; }
+.controls svg { width: 1.5rem; height: 1.5rem; fill: currentColor; }
+.play { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: var(--ph-ink); color: var(--ph); }
+.play svg { width: 1.6rem; height: 1.6rem; margin-left: .15rem; }
+.results { margin-top: 3.5rem; }
+.result-grid { margin-top: 1.5rem; display: grid; gap: 1rem; }
+@media (min-width: 640px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+.result { padding: 1.25rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
+.result h3 { font-size: 1rem; line-height: 1.4; font-weight: 600; }
+.bars { margin-top: .75rem; }
+.bar-row { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 3.5rem; align-items: center; gap: .625rem; font-size: .875rem; }
+.bar-row + .bar-row { margin-top: .5rem; }
+.bar-track { height: .625rem; border-radius: 9999px; background: var(--muted); overflow: hidden; }
+.bar-track span { display: block; height: 100%; border-radius: 9999px; background: var(--primary); }
+.bar-val { text-align: right; color: var(--muted-foreground); }
+.findings { margin-top: 1.5rem; list-style: disc; padding-left: 1.25rem; line-height: 1.625; }
+.findings li + li { margin-top: .75rem; }
+.findings strong { font-weight: 600; }
 .card { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
 
 /* Updates */
@@ -164,7 +195,8 @@ td.nowrap { white-space: nowrap; }
 <div id="app"></div>
 
 <script>
-const LAST_UPDATED = "May 1, 2026";
+const LAST_UPDATED = "Dec 16, 2026";
+const CHECKED = "Dec 16, 2026";
 
 const PAGES = [
   ["/guide", "Guide"],
@@ -175,6 +207,15 @@ const PAGES = [
 ];
 
 const UPDATES = [
+  { date: "Dec 4, 2026", platform: "YouTube", text: "Began excluding fully AI-generated tracks from YouTube Premium and YouTube Music subscription payouts. The tracks stay on the platform and can still earn from ads. Also announced a tool that detects AI copies of artists' singing voices.", src: ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"] },
+  { date: "Nov 24, 2026", platform: "Tidal", text: "Announced a ban on wholly AI-generated music: from Dec 9, such tracks are rejected and removed, and distributors may not deliver them. AI-assisted tracks are still allowed. Tidal said 43% of tracks delivered in the previous 90 days were wholly AI-generated.", src: ["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"] },
+  { date: "Nov 17, 2026", platform: "SoundCloud", text: "Added 'AI Abuse' rules: no mass-producing near-duplicate tracks, using AI to inflate plays, deepfakes, or passing off AI work as human-made. Penalties include upload limits, suspension and withheld royalties.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"] },
+  { date: "Oct 20, 2026", platform: "Spotify", text: "Reported taking more than 50 million slop and spam tracks out of recommendations in 2026, on top of 75 million spammy tracks removed altogether. Thousands of AI Personas are now labeled.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/"] },
+  { date: "Oct 14, 2026", platform: "YouTube Music", text: "Started labeling songs made primarily with generative AI, using partners' disclosures and YouTube's own detection tools. Labels are planned for the main YouTube app later.", src: ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-music-ai-labels/"] },
+  { date: "Sep 24, 2026", platform: "Qobuz", text: "Began tagging albums that include AI-generated content and keeping them out of editorial picks and recommendations. Removed about four million unplayed AI tracks from search results.", src: ["Qobuz", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"] },
+  { date: "Aug 20, 2026", platform: "Apple Music", text: "Told labels and distributors that AI-transparency tags are now required wherever AI made a 'material portion' of a release, and announced visible 'Made With AI' labels for later in 2026.", src: ["Billboard", "https://www.billboard.com/pro/apple-music-to-label-ai-generated-music/"] },
+  { date: "Aug 11, 2026", platform: "Spotify", text: "Announced an 'AI Persona' badge for artist profiles that present AI-generated identities. Their music is excluded from all recommendation features; artists can self-disclose or appeal.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"] },
+  { date: "Jul 21, 2026", platform: "Deezer", text: "Said fully AI tracks passed half of daily uploads (about 90,000 a day) and that it will remove AI tracks suspected of streaming fraud or unplayed for six months.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"] },
   { date: "Apr 30, 2026", platform: "Spotify", text: "Announced 'Verified by Spotify,' a badge that aims to identify (and boost) non-AI artists.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"] },
   { date: "Around Mar 30, 2026", platform: "Amazon Music", text: "Still no AI-specific policy: AI music is allowed, with no disclosure or labeling. Amazon partners with Universal Music Group against 'unlawful AI-generated content.'", src: ["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"] },
   { date: "Mar 5, 2026", platform: "Apple Music", text: "Introduced an optional AI-transparency tag for compositions, music videos, and tracks.", src: ["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"] },
@@ -183,28 +224,53 @@ const UPDATES = [
   { date: "Nov 25, 2025", platform: "iHeartRadio", text: "Adopted a 'Guaranteed Human' policy banning AI music and synthetic hosts across 850+ stations and podcasts.", src: ["Billboard", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"] },
   { date: "Oct 31, 2025", platform: "SoundCloud", text: "Distribution terms: 100% AI-generated recordings are not eligible for monetization.", src: ["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"] },
   { date: "Sep 25, 2025", platform: "Spotify", text: "Added stricter impersonation rules, a spam filter for mass AI uploads, and AI disclosures in track credits.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"] },
+  { date: "June 2025", platform: "Deezer", text: "Became the first streaming service to visibly tag fully AI-generated albums, using its own detection tool, and to keep tagged tracks out of recommendations.", src: ["Deezer Newsroom", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"] },
 ];
 
 // null = "Not stated in our source"
 const POLICIES = [
   { platform: "Spotify",
-    label: "AI-disclosure details (vocals, instrumentation, post-production) shown in track credits, using an industry standard called DDEX. A 'Verified by Spotify' badge is planned to identify non-AI artists. Spam tracks get tagged and not recommended.",
-    disclose: "Labels and distributors can indicate how AI was used. Our source does not say it is mandatory.",
+    label: "AI-disclosure details (vocals, instrumentation, post-production) shown in track credits, using an industry standard called DDEX. Since September 2026, an 'AI Persona' badge marks artist profiles that present AI-generated identities, and their music is left out of all recommendations. A 'Verified by Spotify' badge identifies non-AI artists. Spam tracks get tagged and not recommended.",
+    disclose: "Labels and distributors can indicate how AI was used, and artists can self-disclose an AI Persona in Spotify for Artists. Our sources do not say disclosure is mandatory.",
     report: null,
-    sources: [["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"]],
-    checked: "May 1, 2026" },
+    sources: [["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/"]],
+    checked: CHECKED },
   { platform: "Apple Music",
-    label: "Optional AI-transparency tag at composition, music video, or track level. If omitted, no AI use is assumed.",
-    disclose: "Optional. No threshold for how much AI use triggers the tag.",
+    label: "AI-transparency tags at track, composition, artwork, or music video level. A visible 'Made With AI' label was announced in August 2026 for later in the year. Apple relies on the tags providers supply, not its own detection.",
+    disclose: "Yes, for labels and distributors: since an Aug 20, 2026 memo, tags are required wherever AI made a 'material portion' of the content. Before that they were optional.",
     report: null,
-    sources: [["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"], ["Apple", "https://help.apple.com/itc/musicspec/en.lproj/static.html#itc407a81254"]],
-    checked: null },
+    sources: [["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"], ["Billboard", "https://www.billboard.com/pro/apple-music-to-label-ai-generated-music/"], ["Apple", "https://help.apple.com/itc/musicspec/en.lproj/static.html#itc407a81254"]],
+    checked: CHECKED },
+  { platform: "YouTube Music",
+    label: "Since Oct 14, 2026, a label on songs made primarily with generative AI, based on partners' disclosures and YouTube's own detection tools. Since December 2026, fully AI tracks are excluded from subscription payouts but stay on the platform.",
+    disclose: "Partners declare AI use in delivery metadata (all, partly, or none); if they don't, YouTube decides from its own signals. Video creators must disclose AI music that is the focus of a video.",
+    report: null,
+    sources: [["YouTube Blog", "https://blog.youtube/news-and-events/youtube-music-ai-labels/"], ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"]],
+    checked: CHECKED },
   { platform: "Amazon Music",
     label: "No known AI detection or labeling system.",
     disclose: "No — artists do not need to disclose AI use in metadata.",
     report: null,
     sources: [["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"]],
     checked: "Apr 21, 2026" },
+  { platform: "Deezer",
+    label: "A visible AI tag on albums with fully AI-generated tracks, found by Deezer's own detection tool. Tagged tracks are kept out of algorithmic and editorial recommendations. Since July 2026, AI tracks tied to streaming fraud or unplayed for six months are removed. AI-assisted tracks are not usually tagged.",
+    disclose: "Not required: Deezer finds AI tracks with its own detection tool. Artists can dispute a tag through their distributor.",
+    report: null,
+    sources: [["Deezer Support", "https://support.deezer.com/hc/en-gb/articles/28222522835101-AI-Content-Tagging-on-Deezer"], ["Deezer Newsroom", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"]],
+    checked: CHECKED },
+  { platform: "Tidal",
+    label: "Not labeled: since Dec 9, 2026, wholly AI-generated tracks are rejected and removed. AI-assisted tracks are allowed.",
+    disclose: "Distributors may not deliver wholly AI tracks, and deliveries whose metadata says a track was made solely with AI are rejected.",
+    report: null,
+    sources: [["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"], ["Tidal Support", "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy"]],
+    checked: CHECKED },
+  { platform: "Qobuz",
+    label: "Since Sep 24, 2026, a visible tag on albums that include AI-generated content. Tagged albums are kept out of editorial picks and recommendations, and unplayed ones out of search.",
+    disclose: "Qobuz's contracts prohibit delivering 100% AI-generated content. A metadata field for declaring AI use is planned.",
+    report: "Anyone can report suspected untagged AI content through a Qobuz form.",
+    sources: [["Qobuz", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"], ["Qobuz AI Charter", "https://community.qobuz.com/ai-charter"]],
+    checked: CHECKED },
   { platform: "Bandcamp",
     label: "Not labeled — music made wholly or in substantial part by AI is not permitted.",
     disclose: "Not applicable (AI-made music is banned).",
@@ -213,10 +279,10 @@ const POLICIES = [
     checked: "Apr 2, 2026" },
   { platform: "SoundCloud",
     label: null,
-    disclose: null,
+    disclose: "Passing off AI-generated work as human-made, or creating fake personas, is banned under 'AI Abuse' rules added in November 2026.",
     report: { ns: "Not stated in our source. Tracks that are 100% AI-generated cannot be monetized; AI impersonation can be taken down." },
-    sources: [["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"]],
-    checked: null },
+    sources: [["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"]],
+    checked: CHECKED },
   { platform: "TikTok",
     label: "Creators can add an AI-generated content label. TikTok is labeling AI content with Content Credentials (C2PA standard).",
     disclose: "Yes — uploaders of AI music videos should disclose via captions or hashtags (e.g. 'AI generated music').",
@@ -262,6 +328,19 @@ const PLATFORM_SOURCES = [
   ["SoundCloud — Distribution terms (updated Oct 31, 2025)", "https://soundcloud.com/pages/artist/distribution-terms"],
   ["Spotify Newsroom — Spotify strengthens AI protections (Sep 25, 2025)", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"],
   ["Spotify Newsroom — Verified by Spotify badge (Apr 30, 2026)", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"],
+  ["Spotify Newsroom — A new label for AI-generated artist identities (Aug 11, 2026)", "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"],
+  ["Spotify Newsroom — One year in: putting human artistry first (Oct 20, 2026)", "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/"],
+  ["Billboard — Apple Music to add labels for AI-generated music (Aug 2026)", "https://www.billboard.com/pro/apple-music-to-label-ai-generated-music/"],
+  ["YouTube Blog — YouTube Music adds new labels for AI music (Oct 14, 2026)", "https://blog.youtube/news-and-events/youtube-music-ai-labels/"],
+  ["YouTube Blog — Protecting and rewarding artists as AI changes music (Dec 4, 2026)", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"],
+  ["Deezer Support — AI content tagging on Deezer", "https://support.deezer.com/hc/en-gb/articles/28222522835101-AI-Content-Tagging-on-Deezer"],
+  ["Deezer Newsroom — Deezer launches AI tagging for music streaming (June 2025)", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"],
+  ["Digital Music News — Deezer: over 50% of new uploads fully AI-generated (Jul 21, 2026)", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"],
+  ["Tidal Magazine — AI music is banned (Nov 24, 2026)", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"],
+  ["Tidal Support — AI policy", "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy"],
+  ["Qobuz — Qobuz rolls out a tag to flag AI-generated music (Sep 2026)", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"],
+  ["Qobuz — AI Charter", "https://community.qobuz.com/ai-charter"],
+  ["Digital Music News — SoundCloud kicks off AI slop and spam crackdown (Nov 17, 2026)", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"],
 ];
 
 const RESEARCH_SOURCES = [
@@ -348,28 +427,88 @@ function Compare() {
      <p class="small muted" style="margin-top:1rem">On phones, scroll the table sideways. “Not stated in our source” means our research didn't find this information — not that the platform has no rule.</p>`);
 }
 
-let design = "A";
+// The three screens from the label study. The fictional track was made with AI vocals and
+// instrumentation and human-written lyrics.
+const SCREENS = [
+  { id: "1", about: "One badge beside the title says the track was made by a human and AI together." },
+  { id: "2", about: "A breakdown shows which parts of the track used AI: vocals, instrumentation and lyrics." },
+  { id: "3", about: "A four-step scale places the track between Human and Fully AI, with a link to more details." },
+];
+const SCALE = ["Human", "AI-assisted", "Mostly AI", "Fully AI"];
+
+// Results from the study's response sheet (5 responses, Nov 30, 2026).
+const STUDY = {
+  n: 5,
+  clearest: [["Screen 1", 1], ["Screen 2", 3], ["Screen 3", 1]],
+  wanted: [["Screen 1", 0], ["Screen 2", 3], ["Screen 3", 2]],
+  describes: [["Screen 2", 4.2], ["Screen 3", 3.4]],
+  lessLikely: [["Screen 2", 2], ["Screen 3", 3]],
+};
+
+let design = "1";
+const albumArt = `<svg class="art" viewBox="0 0 480 480" role="img" aria-label="Album art">
+  <defs><linearGradient id="artbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22534c"/><stop offset=".55" stop-color="#2d6a60"/><stop offset="1" stop-color="#a07a3e"/></linearGradient></defs>
+  <rect width="480" height="480" fill="url(#artbg)"/>
+  <circle cx="291" cy="214" r="162" fill="#e0b46a" opacity=".93"/>
+  <circle cx="100" cy="376" r="162" fill="#163733" opacity=".8"/>
+  <circle cx="384" cy="384" r="90" fill="none" stroke="#efe3cc" stroke-width="4" opacity=".8"/>
+</svg>`;
+
+function screenLabel() {
+  if (design === "1") return "";
+  if (design === "2") return `<div class="breakdown">${[["Vocals", "AI"], ["Instrumentation", "AI"], ["Lyrics", "Human"]].map(([part, who]) =>
+    `<div><span>${part}</span><span class="${who === "AI" ? "tag-ai" : "tag-human"}">${who}</span></div>`).join("")}</div>`;
+  return `<div class="scale">
+    <div class="scale-head"><span>AI involvement</span><span class="scale-more">Details ›</span></div>
+    <div class="scale-bars">${SCALE.map((_, i) => `<span class="${i <= 2 ? "on" : ""}"></span>`).join("")}</div>
+    <div class="scale-names">${SCALE.map((s, i) => `<span class="${i === 2 ? "now" : ""}">${s}</span>`).join("")}</div>
+  </div>`;
+}
+
+const bars = (rows, max, fmt) => `<div class="bars">${rows.map(([name, v]) => `
+  <div class="bar-row"><span class="bar-name">${name}</span><span class="bar-track"><span style="width:${v / max * 100}%"></span></span><span class="bar-val">${fmt(v)}</span></div>`).join("")}</div>`;
+
 function Mockup() {
-  const label = {
-    A: "",
-    B: `<p class="label-b">AI used in: vocals · instrumentation</p>`,
-    C: `<p class="label-c">ⓘ This track may include AI-generated content</p>`,
-  }[design];
+  const s = SCREENS.find(x => x.id === design);
+  const of5 = v => `${v} of ${STUDY.n}`;
   return pageShell("Label Mockup",
-    "A pretend streaming-app page. Switch between three label designs and notice what each one tells you.",
-    `<div role="radiogroup" aria-label="Label design" class="seg">${["A", "B", "C"].map(d =>
-        `<button role="radio" data-design="${d}" aria-checked="${d === design}" tabindex="${d === design ? 0 : -1}">Design ${d}</button>`).join("")}</div>
-     <p class="small" style="margin-bottom:1.5rem">${placeholder(`description of Design ${design} — the designs shown are neutral stand-ins until you provide your descriptions`)}</p>
+    "A pretend streaming-app page. Switch between the three label designs from our study and notice what each one tells you.",
+    `<div role="radiogroup" aria-label="Label design" class="seg">${SCREENS.map(({ id }) =>
+        `<button role="radio" data-design="${id}" aria-checked="${id === design}" tabindex="${id === design ? 0 : -1}">Screen ${id}</button>`).join("")}</div>
+     <p class="small muted" style="margin-bottom:1.5rem">${esc(s.about)}</p>
      <div class="phone">
-       <div class="art">Album art</div>
-       <div class="track"><div><p class="track-title">Track Title</p><p class="track-artist">Artist Name</p></div>${design === "A" ? `<span class="pill">AI</span>` : ""}</div>
-       ${label}
+       ${albumArt}
+       <div class="track"><div><p class="track-title">Paper Lanterns</p><p class="track-artist">Wren Halloway</p></div>${design === "1" ? `<span class="pill">Human + AI</span>` : ""}</div>
+       ${screenLabel()}
        <div class="progress"><div></div></div>
-       <div class="controls" aria-hidden="true"><span>⏮</span><span class="play">▶</span><span>⏭</span></div>
+       <div class="times"><span>1:12</span><span>3:41</span></div>
+       <div class="controls" aria-hidden="true">
+         <svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM19 5v14L9 12z"/></svg>
+         <span class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+         <svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM5 5v14l10-7z"/></svg>
+       </div>
      </div>
+     <p class="small muted" style="margin-top:1rem;text-align:center">“Paper Lanterns” by Wren Halloway is a made-up track. In the study, it was made with AI vocals and instrumentation and human-written lyrics.</p>
+
+     <section class="results">
+       <h2 class="h2">What participants said</h2>
+       <p class="muted" style="margin-top:.5rem">${STUDY.n} people answered our survey on Nov 30, 2026: 3 listeners and 2 people who make music. That is too few to generalize from, but it shows what people noticed.</p>
+       <div class="result-grid">
+         <div class="result"><h3>Clearest screen</h3><p class="small muted">Number of people who ranked it most clear</p>${bars(STUDY.clearest, STUDY.n, of5)}</div>
+         <div class="result"><h3>Which they'd want in a real app</h3><p class="small muted">Number of people who chose it</p>${bars(STUDY.wanted, STUDY.n, of5)}</div>
+         <div class="result"><h3>How well it describes how the track was made</h3><p class="small muted">Average rating out of 5</p>${bars(STUDY.describes, 5, v => v.toFixed(1))}</div>
+         <div class="result"><h3>Would make them less likely to play it</h3><p class="small muted">Number of people</p>${bars(STUDY.lessLikely, STUDY.n, of5)}</div>
+       </div>
+       <ul class="findings">
+         <li><strong>The badge alone left people guessing.</strong> After seeing only “Human + AI” on Screen 1, 4 of 5 guessed the track was made mostly by AI, and several said they couldn't tell what AI had actually done.</li>
+         <li><strong>Every participant said learning how the track was made lowered their trust in the artist.</strong></li>
+         <li><strong>People wanted specifics.</strong> The most common request was to see which parts AI made, with a details view or the artist's own explanation. Others asked for songwriting and composition credits, and whether AI was used for ideas or for the finished sound.</li>
+       </ul>
+     </section>
+
      <section class="card">
        <h2 class="h2">What does this label tell you?</h2>
-       <p class="muted" style="margin-top:.5rem">Share your reaction to Design ${design} in a short form.</p>
+       <p class="muted" style="margin-top:.5rem">Share your reaction to Screen ${design} in a short form.</p>
        <p style="margin-top:1rem">${placeholder("Google Form link")}</p>
      </section>`);
 }
@@ -430,7 +569,7 @@ app.addEventListener("click", e => {
 app.addEventListener("keydown", e => {
   if (!e.target.matches("[data-design]") || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
   e.preventDefault();
-  const ds = ["A", "B", "C"], step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+  const ds = SCREENS.map(s => s.id), step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
   design = ds[(ds.indexOf(design) + step + 3) % 3];
   render(false);
   app.querySelector(`[data-design="${design}"]`).focus();
