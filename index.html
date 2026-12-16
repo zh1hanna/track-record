@@ -153,12 +153,12 @@ td.nowrap { white-space: nowrap; }
 <body>
 <header class="site-header">
   <nav class="site-nav" aria-label="Main">
-    <a class="brand" href="#/">Track Record</a>
-    <a class="nav-link" href="#/guide">Guide</a>
-    <a class="nav-link" href="#/compare">Policy Comparison</a>
-    <a class="nav-link" href="#/mockup">Label Mockup</a>
-    <a class="nav-link" href="#/updates">Updates</a>
-    <a class="nav-link" href="#/sources">Sources &amp; About</a>
+    <a class="brand" href="#">Track Record</a>
+    <a class="nav-link" href="#guide">Guide</a>
+    <a class="nav-link" href="#compare">Policy Comparison</a>
+    <a class="nav-link" href="#mockup">Label Mockup</a>
+    <a class="nav-link" href="#updates">Updates</a>
+    <a class="nav-link" href="#sources">Sources &amp; About</a>
   </nav>
 </header>
 <div id="app"></div>
@@ -292,10 +292,10 @@ function Home() {
     <p class="small muted">Last updated: ${LAST_UPDATED}</p>
     <h1 class="display hero-title">Track Record</h1>
     <p class="hero-text">A plain-language guide to AI-generated "slop" in music — low-effort tracks made in bulk to earn streams — and how streaming platforms are responding. It's for curious listeners and for musicians wondering what AI tracks mean for them. Where the evidence is unclear, we say so.</p>
-    <a class="btn-primary" href="#/guide">Start here →</a>
+    <a class="btn-primary" href="#guide">Start here →</a>
     <section class="section">
       <h2 class="h2">Pages</h2>
-      <ul class="page-grid">${PAGES.map(([h, l]) => `<li><a href="#${h}">${esc(l)}</a></li>`).join("")}</ul>
+      <ul class="page-grid">${PAGES.map(([h, l]) => `<li><a href="#${h.slice(1)}">${esc(l)}</a></li>`).join("")}</ul>
     </section>
     <section class="section">
       <h2 class="h2">Recent updates</h2>
@@ -303,7 +303,7 @@ function Home() {
         <li><p class="small muted">${esc(u.date)} · ${esc(u.platform)}</p>
         <p style="margin-top:.25rem">${esc(u.text)} ${ext(...u.src)}</p></li>`).join("")}
       </ul>
-      <a class="link" style="display:inline-block;margin-top:.5rem" href="#/updates">All updates</a>
+      <a class="link" style="display:inline-block;margin-top:.5rem" href="#updates">All updates</a>
     </section>
   </main>`;
 }
@@ -328,7 +328,7 @@ function Guide() {
        <p><strong>Measurement:</strong> researchers lack shared baselines for wider harms — like lost income or eroding trust — partly because platforms restrict access to their data.</p>`) +
     sec("What listeners and musicians can do",
       "Learn the warning signs, check each platform's rules, and use reporting tools where they exist.",
-      `<p>Watch for the patterns above: floods of releases, generic artist names, no real-world presence. Platform rules vary a lot — some ban AI music, some ask for disclosure, some have no policy. See the <a class="link" href="#/compare">Policy Comparison</a> for details and sources.</p>
+      `<p>Watch for the patterns above: floods of releases, generic artist names, no real-world presence. Platform rules vary a lot — some ban AI music, some ask for disclosure, some have no policy. See the <a class="link" href="#compare">Policy Comparison</a> for details and sources.</p>
        <p>Where reporting exists (for example, Bandcamp asks users to report suspected violations), use it. ${placeholder("the literature review does not give specific advice for listeners or musicians — add recommendations here.")}</p>`)
   );
 }
@@ -405,7 +405,8 @@ const ROUTES = {
   "/sources": [Sources, "Sources and About — Track Record"],
 };
 const app = document.getElementById("app");
-const currentPath = () => { const p = location.hash.replace(/^#/, "") || "/"; return ROUTES[p] ? p : "/"; };
+// Accepts both #guide and the older #/guide links.
+const currentPath = () => { const p = "/" + location.hash.replace(/^#\/?/, ""); return ROUTES[p] ? p : "/"; };
 
 function render(scroll = true) {
   const path = currentPath();
@@ -413,7 +414,7 @@ function render(scroll = true) {
   app.innerHTML = view();
   document.title = title;
   document.querySelectorAll(".site-nav a").forEach(a => {
-    const on = a.getAttribute("href") === "#" + path;
+    const on = a.getAttribute("href") === "#" + path.slice(1);
     on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
   });
   if (scroll) window.scrollTo(0, 0);
