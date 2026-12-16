@@ -78,6 +78,7 @@ main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
   background: var(--primary); color: var(--primary-foreground); font-weight: 600; transition: opacity .15s;
 }
 .btn-primary:hover { opacity: .9; }
+.form-btn { margin-top: 1.25rem; }
 .placeholder {
   border-radius: .25rem; background: var(--accent); color: var(--accent-foreground);
   padding: .125rem .375rem; font-size: .875rem; line-height: 1.25rem;
@@ -696,6 +697,8 @@ const STUDY = {
   lessLikely: [["Screen 2", 2], ["Screen 3", 3]],
 };
 
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSc9wUGMxISTmUkBzQfImzjdceKchydIBmdhJ5b3xnx4z8CzoQ/viewform";
+
 let design = "1";
 const albumArt = `<svg class="art" viewBox="0 0 480 480" role="img" aria-label="Album art">
   <defs><linearGradient id="artbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22534c"/><stop offset=".55" stop-color="#2d6a60"/><stop offset="1" stop-color="#a07a3e"/></linearGradient></defs>
@@ -760,9 +763,9 @@ function Mockup() {
      </section></div>
 
      <section class="card">
-       <h2 class="h2">What does this label tell you?</h2>
-       <p class="muted" style="margin-top:.5rem">Share your reaction to Screen ${design} in a short form.</p>
-       <p style="margin-top:1rem">${placeholder("Google Form link")}</p>
+       <h2 class="h2">What do these labels tell you?</h2>
+       <p class="muted" style="margin-top:.5rem">Take our short survey about all three screens. It takes a few minutes and opens in a new tab.</p>
+       <a class="btn-primary form-btn" href="${FORM_URL}" target="_blank" rel="noreferrer">Open the form ↗</a>
      </section>`);
 }
 
