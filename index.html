@@ -59,6 +59,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 
 /* Layout */
 main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.25rem; }
+main.wide { max-width: 76rem; }
+main.wide .lede, main.wide .notice, main.wide .narrow { max-width: 45.5rem; }
 main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 @media (min-width: 768px) {
   main { padding-top: 4rem; padding-bottom: 4rem; }
@@ -114,6 +116,34 @@ tbody tr + tr { border-top: 1px solid var(--border); }
 tbody th, tbody td { padding: 1rem; vertical-align: top; }
 tbody th { font-weight: 600; }
 td.nowrap { white-space: nowrap; }
+table.policy-table { min-width: 1100px; }
+table.dist-table { min-width: 760px; }
+.policy-table tbody th { width: 8.5rem; }
+.stance-cell { margin-top: .375rem; }
+.stance { display: inline-block; padding: .1rem .5rem; border-radius: 9999px; font-size: .75rem; line-height: 1.1rem; font-weight: 600; white-space: nowrap; }
+.stance-banned { background: oklch(93% .045 25); color: oklch(40% .13 25); }
+.stance-restricted { background: oklch(93% .07 80); color: oklch(40% .09 65); }
+.stance-labeled { background: oklch(93% .04 165); color: oklch(36% .08 165); }
+.stance-none { background: oklch(93% .005 85); color: oklch(40% .01 60); }
+.stance-ai-first { background: oklch(93% .04 290); color: oklch(40% .1 290); }
+.stance-filter { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.stance-filter button {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .375rem .875rem;
+  border: 1px solid var(--border); border-radius: 9999px; font-size: .9375rem; transition: border-color .15s;
+}
+.stance-filter button:hover { border-color: var(--primary); }
+.stance-filter button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+.stance-filter .n { font-weight: 600; }
+.stance-filter .dot { width: .625rem; height: .625rem; border-radius: 9999px; padding: 0; }
+.stance-filter .dot.stance-banned { background: oklch(55% .15 25); }
+.stance-filter .dot.stance-restricted { background: oklch(70% .13 75); }
+.stance-filter .dot.stance-labeled { background: var(--primary); }
+.stance-filter .dot.stance-none { background: oklch(70% .01 60); }
+.stance-filter .dot.stance-ai-first { background: oklch(55% .12 290); }
+.stance-key { margin: 1rem 0 0; display: grid; gap: .375rem; font-size: .875rem; }
+.stance-key div { display: flex; align-items: baseline; gap: .625rem; }
+.stance-key dt { flex: none; width: 7.5rem; }
+.stance-key dd { margin: 0; color: var(--muted-foreground); }
 .ns { color: var(--muted-foreground); font-style: italic; }
 .src-list > li + li { margin-top: .25rem; }
 
@@ -207,18 +237,23 @@ const PAGES = [
 ];
 
 const UPDATES = [
+  { date: "Dec 7, 2026", platform: "Industry", text: "A leaked study by a major record company, reported by the Guardian, found fully AI-generated music with millions of plays unlabeled on Spotify, Apple Music, YouTube, Deezer and Tidal. It rated Deezer's labeling the most consistent.", src: ["Irish Examiner", "https://www.irishexaminer.com/world/arid-41947204.html"] },
   { date: "Dec 4, 2026", platform: "YouTube", text: "Began excluding fully AI-generated tracks from YouTube Premium and YouTube Music subscription payouts. The tracks stay on the platform and can still earn from ads. Also announced a tool that detects AI copies of artists' singing voices.", src: ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"] },
   { date: "Nov 24, 2026", platform: "Tidal", text: "Announced a ban on wholly AI-generated music: from Dec 9, such tracks are rejected and removed, and distributors may not deliver them. AI-assisted tracks are still allowed. Tidal said 43% of tracks delivered in the previous 90 days were wholly AI-generated.", src: ["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"] },
   { date: "Nov 17, 2026", platform: "SoundCloud", text: "Added 'AI Abuse' rules: no mass-producing near-duplicate tracks, using AI to inflate plays, deepfakes, or passing off AI work as human-made. Penalties include upload limits, suspension and withheld royalties.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"] },
   { date: "Oct 20, 2026", platform: "Spotify", text: "Reported taking more than 50 million slop and spam tracks out of recommendations in 2026, on top of 75 million spammy tracks removed altogether. Thousands of AI Personas are now labeled.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/"] },
   { date: "Oct 14, 2026", platform: "YouTube Music", text: "Started labeling songs made primarily with generative AI, using partners' disclosures and YouTube's own detection tools. Labels are planned for the main YouTube app later.", src: ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-music-ai-labels/"] },
+  { date: "Oct 13, 2026", platform: "Deezer", text: "Announced a setting that lets listeners remove fully AI-generated music from their experience, rolling out worldwide before the end of 2026.", src: ["Deezer Newsroom", "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/"] },
   { date: "Sep 24, 2026", platform: "Qobuz", text: "Began tagging albums that include AI-generated content and keeping them out of editorial picks and recommendations. Removed about four million unplayed AI tracks from search results.", src: ["Qobuz", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"] },
   { date: "Aug 20, 2026", platform: "Apple Music", text: "Told labels and distributors that AI-transparency tags are now required wherever AI made a 'material portion' of a release, and announced visible 'Made With AI' labels for later in 2026.", src: ["Billboard", "https://www.billboard.com/pro/apple-music-to-label-ai-generated-music/"] },
+  { date: "Aug 12, 2026", platform: "Beatport", text: "Began withholding tracks wholly or mostly generated by AI at upload, using detection by Beatdapp. Mostly human-made tracks that used AI assistance are still accepted.", src: ["Music Ally", "https://musically.com/2026/08/13/beatport-bars-tracks-wholly-or-substantially-generated-by-ai/"] },
   { date: "Aug 11, 2026", platform: "Spotify", text: "Announced an 'AI Persona' badge for artist profiles that present AI-generated identities. Their music is excluded from all recommendation features; artists can self-disclose or appeal.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"] },
   { date: "Jul 21, 2026", platform: "Deezer", text: "Said fully AI tracks passed half of daily uploads (about 90,000 a day) and that it will remove AI tracks suspected of streaming fraud or unplayed for six months.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"] },
+  { date: "May 14, 2026", platform: "DistroKid", text: "Started asking artists to disclose AI-generated lyrics, music or audio as 'AI Credits' when they upload, including whether an all-AI artist is a human or an AI persona.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/05/14/distrokid-ai-credit-disclosure-what-it-looks-like/"] },
   { date: "Apr 30, 2026", platform: "Spotify", text: "Announced 'Verified by Spotify,' a badge that aims to identify (and boost) non-AI artists.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"] },
   { date: "Around Mar 30, 2026", platform: "Amazon Music", text: "Still no AI-specific policy: AI music is allowed, with no disclosure or labeling. Amazon partners with Universal Music Group against 'unlawful AI-generated content.'", src: ["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"] },
   { date: "Mar 5, 2026", platform: "Apple Music", text: "Introduced an optional AI-transparency tag for compositions, music videos, and tracks.", src: ["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"] },
+  { date: "Jan 28, 2026", platform: "Napster", text: "Relaunched around AI music creation, with an app built on AI-generated content rather than licensed label catalogs.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/01/28/napster-ai-music-creation-rollout/"] },
   { date: "Jan 13, 2026", platform: "Bandcamp", text: "Banned music generated wholly or in substantial part by AI, and AI impersonation of other artists.", src: ["Bandcamp Blog", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"] },
   { date: "January 2026", platform: "TikTok", text: "Music terms ask creators to clearly disclose AI music videos and ban misleading AI voice and likeness use.", src: ["TikTok", "https://www.tiktok.com/legal/page/global/music-terms-us/en"] },
   { date: "Nov 25, 2025", platform: "iHeartRadio", text: "Adopted a 'Guaranteed Human' policy banning AI music and synthetic hosts across 850+ stations and podcasts.", src: ["Billboard", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"] },
@@ -227,86 +262,135 @@ const UPDATES = [
   { date: "June 2025", platform: "Deezer", text: "Became the first streaming service to visibly tag fully AI-generated albums, using its own detection tool, and to keep tagged tracks out of recommendations.", src: ["Deezer Newsroom", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"] },
 ];
 
+// Each platform's overall stance on fully AI-generated music, used for the badges and filters.
+const STANCES = [
+  { id: "banned", name: "Banned", about: "Fully AI-generated music is not allowed." },
+  { id: "restricted", name: "Restricted", about: "Allowed in part, but kept from earning money or limited by contract." },
+  { id: "labeled", name: "Labeled", about: "Allowed, with labels or tags that mark AI music." },
+  { id: "none", name: "No clear policy", about: "No public AI-music rules found." },
+  { id: "ai-first", name: "AI-first", about: "Built around AI-generated music." },
+];
+
 // null = "Not stated in our source"
 const POLICIES = [
-  { platform: "Spotify",
-    label: "AI-disclosure details (vocals, instrumentation, post-production) shown in track credits, using an industry standard called DDEX. Since September 2026, an 'AI Persona' badge marks artist profiles that present AI-generated identities, and their music is left out of all recommendations. A 'Verified by Spotify' badge identifies non-AI artists. Spam tracks get tagged and not recommended.",
+  { platform: "Spotify", stance: "labeled",
+    label: "AI-disclosure details (vocals, instrumentation, post-production) shown in track credits, using an industry standard called DDEX. Since September 2026, an 'AI Persona' badge marks artist profiles that present AI-generated identities. A 'Verified by Spotify' badge identifies non-AI artists. Spam tracks get tagged.",
     disclose: "Labels and distributors can indicate how AI was used, and artists can self-disclose an AI Persona in Spotify for Artists. Our sources do not say disclosure is mandatory.",
-    report: null,
+    money: "AI Personas and their music are left out of all recommendations, as are tagged spam tracks. Spotify says it took over 50 million slop and spam tracks out of recommendations in 2026 and removed 75 million spammy tracks altogether.",
+    report: { ns: "Not stated in our source. AI Personas stay out of recommendations unless a listener chooses to follow one." },
     sources: [["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-08-11/ai-persona-badges-transparency/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-10-20/prioritizing-human-artistry/"]],
     checked: CHECKED },
-  { platform: "Apple Music",
+  { platform: "Apple Music", stance: "labeled",
     label: "AI-transparency tags at track, composition, artwork, or music video level. A visible 'Made With AI' label was announced in August 2026 for later in the year. Apple relies on the tags providers supply, not its own detection.",
     disclose: "Yes, for labels and distributors: since an Aug 20, 2026 memo, tags are required wherever AI made a 'material portion' of the content. Before that they were optional.",
+    money: { ns: "Not stated in our source. Apple reported flagging about two billion fraudulent streams in 2025, worth roughly $17 million in royalties." },
     report: null,
     sources: [["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"], ["Billboard", "https://www.billboard.com/pro/apple-music-to-label-ai-generated-music/"], ["Apple", "https://help.apple.com/itc/musicspec/en.lproj/static.html#itc407a81254"]],
     checked: CHECKED },
-  { platform: "YouTube Music",
-    label: "Since Oct 14, 2026, a label on songs made primarily with generative AI, based on partners' disclosures and YouTube's own detection tools. Since December 2026, fully AI tracks are excluded from subscription payouts but stay on the platform.",
+  { platform: "YouTube Music", stance: "labeled",
+    label: "Since Oct 14, 2026, a label on songs made primarily with generative AI, based on partners' disclosures and YouTube's own detection tools. Labels are planned for the main YouTube app later.",
     disclose: "Partners declare AI use in delivery metadata (all, partly, or none); if they don't, YouTube decides from its own signals. Video creators must disclose AI music that is the focus of a video.",
+    money: "Since December 2026, fully AI tracks are excluded from YouTube Premium and YouTube Music subscription payouts. They stay on the platform and can still earn from ads.",
     report: null,
     sources: [["YouTube Blog", "https://blog.youtube/news-and-events/youtube-music-ai-labels/"], ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"]],
     checked: CHECKED },
-  { platform: "Amazon Music",
-    label: "No known AI detection or labeling system.",
-    disclose: "No — artists do not need to disclose AI use in metadata.",
-    report: null,
-    sources: [["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"]],
-    checked: "Apr 21, 2026" },
-  { platform: "Deezer",
-    label: "A visible AI tag on albums with fully AI-generated tracks, found by Deezer's own detection tool. Tagged tracks are kept out of algorithmic and editorial recommendations. Since July 2026, AI tracks tied to streaming fraud or unplayed for six months are removed. AI-assisted tracks are not usually tagged.",
+  { platform: "Deezer", stance: "labeled",
+    label: "A visible AI tag on albums with fully AI-generated tracks, found by Deezer's own detection tool. AI-assisted tracks are not usually tagged. A December 2026 leaked industry study rated Deezer's labeling the most consistent of five services.",
     disclose: "Not required: Deezer finds AI tracks with its own detection tool. Artists can dispute a tag through their distributor.",
-    report: null,
-    sources: [["Deezer Support", "https://support.deezer.com/hc/en-gb/articles/28222522835101-AI-Content-Tagging-on-Deezer"], ["Deezer Newsroom", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"]],
+    money: "Tagged tracks are kept out of algorithmic and editorial recommendations. Fraudulent streams are removed from the royalty pool. Since July 2026, AI tracks tied to streaming fraud or unplayed for six months are removed.",
+    report: "A setting to hide fully AI-generated music was announced in October 2026, rolling out worldwide by the end of the year. Deezer also offers a free tool for checking whether a playlist contains AI tracks.",
+    sources: [["Deezer Support", "https://support.deezer.com/hc/en-gb/articles/28222522835101-AI-Content-Tagging-on-Deezer"], ["Deezer Newsroom", "https://newsroom-deezer.com/2025/06/deezer-launches-worlds-first-ai-tagging-system-for-music-streaming/"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/07/21/deezer-ai-detection-new-uploads/"], ["Deezer Newsroom", "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/"], ["Deezer", "https://www.deezer.com/explore/en-us/ai-music-detector/"]],
     checked: CHECKED },
-  { platform: "Tidal",
-    label: "Not labeled: since Dec 9, 2026, wholly AI-generated tracks are rejected and removed. AI-assisted tracks are allowed.",
-    disclose: "Distributors may not deliver wholly AI tracks, and deliveries whose metadata says a track was made solely with AI are rejected.",
-    report: null,
-    sources: [["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"], ["Tidal Support", "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy"]],
-    checked: CHECKED },
-  { platform: "Qobuz",
-    label: "Since Sep 24, 2026, a visible tag on albums that include AI-generated content. Tagged albums are kept out of editorial picks and recommendations, and unplayed ones out of search.",
-    disclose: "Qobuz's contracts prohibit delivering 100% AI-generated content. A metadata field for declaring AI use is planned.",
-    report: "Anyone can report suspected untagged AI content through a Qobuz form.",
-    sources: [["Qobuz", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"], ["Qobuz AI Charter", "https://community.qobuz.com/ai-charter"]],
-    checked: CHECKED },
-  { platform: "Bandcamp",
-    label: "Not labeled — music made wholly or in substantial part by AI is not permitted.",
-    disclose: "Not applicable (AI-made music is banned).",
-    report: "Users are asked to report music they suspect breaks the policy.",
-    sources: [["Bandcamp Blog", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"], ["Bandcamp", "https://get.bandcamp.help/hc/en-us/articles/23005947027991-Bandcamp-s-Acceptable-Use-and-Moderation-policy"]],
-    checked: "Apr 2, 2026" },
-  { platform: "SoundCloud",
-    label: null,
-    disclose: "Passing off AI-generated work as human-made, or creating fake personas, is banned under 'AI Abuse' rules added in November 2026.",
-    report: { ns: "Not stated in our source. Tracks that are 100% AI-generated cannot be monetized; AI impersonation can be taken down." },
-    sources: [["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"]],
-    checked: CHECKED },
-  { platform: "TikTok",
+  { platform: "TikTok", stance: "labeled",
     label: "Creators can add an AI-generated content label. TikTok is labeling AI content with Content Credentials (C2PA standard).",
     disclose: "Yes — uploaders of AI music videos should disclose via captions or hashtags (e.g. 'AI generated music').",
+    money: null,
     report: null,
     sources: [["TikTok", "https://www.tiktok.com/legal/page/global/music-terms-us/en"], ["TikTok Support", "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content"], ["TikTok Newsroom", "https://newsroom.tiktok.com/partnering-with-our-industry-to-advance-ai-transparency-and-literacy?lang=en"]],
     checked: "Apr 3, 2026" },
-  { platform: "iHeartRadio",
+  { platform: "Qobuz", stance: "restricted",
+    label: "Since Sep 24, 2026, a visible tag on albums that include AI-generated content.",
+    disclose: "Qobuz's contracts prohibit delivering 100% AI-generated content. A metadata field for declaring AI use is planned.",
+    money: "Tagged albums are kept out of editorial picks and recommendations, and unplayed ones out of search (about four million tracks). Fraudulent streams, including from mass-produced AI content, are excluded from royalties.",
+    report: "Anyone can report suspected untagged AI content through a Qobuz form.",
+    sources: [["Qobuz", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"], ["Qobuz AI Charter", "https://community.qobuz.com/ai-charter"]],
+    checked: CHECKED },
+  { platform: "SoundCloud", stance: "restricted",
+    label: null,
+    disclose: "Passing off AI-generated work as human-made, or creating fake personas, is banned under 'AI Abuse' rules added in November 2026.",
+    money: "Tracks that are 100% AI-generated cannot be monetized. Breaking the AI Abuse rules can bring upload limits, suspension, and withheld or reversed royalties.",
+    report: { ns: "Not stated in our source. AI impersonation can be taken down." },
+    sources: [["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"]],
+    checked: CHECKED },
+  { platform: "Tidal", stance: "banned",
+    label: "Not labeled: since Dec 9, 2026, wholly AI-generated tracks are rejected and removed. AI-assisted tracks are allowed.",
+    disclose: "Distributors may not deliver wholly AI tracks, and deliveries whose metadata says a track was made solely with AI are rejected.",
+    money: "Before the ban, wholly AI tracks were tagged and could not earn royalties. Tidal says 96% of tagged AI tracks had zero streams over the previous three months.",
+    report: null,
+    sources: [["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"], ["Tidal Support", "https://support.tidal.com/hc/en-us/articles/48031883413521-AI-Policy"]],
+    checked: CHECKED },
+  { platform: "Bandcamp", stance: "banned",
+    label: "Not labeled — music made wholly or in substantial part by AI is not permitted.",
+    disclose: "Not applicable (AI-made music is banned).",
+    money: "Not applicable (AI-made music is banned).",
+    report: "Users are asked to report music they suspect breaks the policy.",
+    sources: [["Bandcamp Blog", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"], ["Bandcamp", "https://get.bandcamp.help/hc/en-us/articles/23005947027991-Bandcamp-s-Acceptable-Use-and-Moderation-policy"]],
+    checked: "Apr 2, 2026" },
+  { platform: "Beatport", stance: "banned",
+    label: "Not labeled for listeners: since August 2026, tracks wholly or mostly made by AI are withheld at upload, using detection by Beatdapp. AI-assisted tracks that are mostly human-made are accepted and tagged for Beatport's curators.",
+    disclose: "Not stated in our source. Rightsholders are told directly when a track is withheld. AI tools for mixing, mastering and stem separation are allowed.",
+    money: "Not applicable (fully or mostly AI tracks are not accepted).",
+    report: null,
+    sources: [["Beatport Support", "https://support.beatport.com/hc/en-us/articles/52381231418004-Beatport-s-Stance-on-Artificial-Intelligence"], ["Music Ally", "https://musically.com/2026/08/13/beatport-bars-tracks-wholly-or-substantially-generated-by-ai/"]],
+    checked: CHECKED },
+  { platform: "iHeartRadio", stance: "banned",
     label: "Not labeled — 'Guaranteed Human' policy bans AI-generated music and synthetic on-air personalities.",
     disclose: "Not applicable (AI-made music is banned).",
+    money: "Not applicable (AI-made music is banned).",
     report: null,
     sources: [["Billboard", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"], ["LA Times", "https://www.latimes.com/entertainment-arts/business/story/2025-11-25/iheartradio-ai-djs-guaranteed-human-what-it-means"]],
     checked: null },
-  { platform: "Anghami",
-    label: "Policy unclear. Anghami offers AI-generated podcasts and AI music features to users.",
-    disclose: null,
+  { platform: "Amazon Music", stance: "none",
+    label: "No known AI detection or labeling system. Amazon told Billboard it is part of industry conversations about labeling standards.",
+    disclose: "No — artists do not need to disclose AI use in metadata.",
+    money: { ns: "Not stated in our source. Amazon says it has systems to prevent impersonation, deception and spam." },
     report: null,
-    sources: [["Anghami Support", "https://support.anghami.com/hc/en-us/articles/6008598191770-What-Are-the-Features-of-Anghami-Gold"], ["Music Business Worldwide", "https://www.musicbusinessworldwide.com/spotify-rival-anghami-doubles-down-on-artificial-intelligence-with-ai-powered-podcast-and-newsroom/"]],
-    checked: "Apr 21, 2026" },
-  { platform: "Pandora",
+    sources: [["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"], ["Billboard", "https://www.billboard.com/lists/how-each-music-listening-platform-treats-ai-music/"]],
+    checked: CHECKED },
+  { platform: "Pandora", stance: "none",
     label: "No stated policy.",
     disclose: null,
+    money: null,
     report: "No mechanism stated. Users on Pandora's forum have asked for a way to report or tag AI music.",
     sources: [["Pandora Community", "https://community.pandora.com/t5/My-Collection/Reporting-AI-Slop/td-p/176905"]],
     checked: null },
+  { platform: "Anghami", stance: "none",
+    label: "Policy unclear. Anghami offers AI-generated podcasts and AI music features to users.",
+    disclose: null,
+    money: null,
+    report: null,
+    sources: [["Anghami Support", "https://support.anghami.com/hc/en-us/articles/6008598191770-What-Are-the-Features-of-Anghami-Gold"], ["Music Business Worldwide", "https://www.musicbusinessworldwide.com/spotify-rival-anghami-doubles-down-on-artificial-intelligence-with-ai-powered-podcast-and-newsroom/"]],
+    checked: "Apr 21, 2026" },
+  { platform: "Napster", stance: "ai-first",
+    label: "Not applicable: relaunched in 2026 as an app built around AI-generated music and tools for making it, rather than licensed label catalogs.",
+    disclose: null,
+    money: { ns: "Not stated in our source. Sony Music has sued Napster, alleging $9.2 million in unpaid royalties." },
+    report: null,
+    sources: [["Digital Music News", "https://www.digitalmusicnews.com/2026/01/28/napster-ai-music-creation-rollout/"], ["Rolling Stone", "https://www.rollingstone.com/music/music-features/napster-ai-music-app-lawsuit-streaming-1235505716/"]],
+    checked: CHECKED },
+];
+
+// Distributors deliver independent musicians' releases to the streaming services.
+const DISTRIBUTORS = [
+  { name: "DistroKid", stance: "labeled", accepts: "Yes, if you hold the rights to it.",
+    disclose: "'AI Credits' for AI-generated lyrics, music, or all or part of the audio. If all the audio is AI, you also say whether the artist is a human or an AI persona. Not needed for pitch correction, auto-tune, or AI-assisted mixing and mastering.",
+    sources: [["DistroKid Help", "https://support.distrokid.com/hc/en-us/articles/50784235803411-What-Are-AI-Credits"], ["DistroKid Help", "https://support.distrokid.com/hc/en-us/articles/50784709021971-How-to-Fill-Out-AI-Credits"], ["Digital Music News", "https://www.digitalmusicnews.com/2026/05/14/distrokid-ai-credit-disclosure-what-it-looks-like/"]] },
+  { name: "TuneCore", stance: "restricted", accepts: "Only if every AI tool used was trained on fully licensed data, even for partial AI use.",
+    disclose: "You must check that your tools meet the licensing rule. Suno V6 and Flow Music are listed as eligible; earlier Suno models are not.",
+    sources: [["TuneCore", "https://support.tunecore.com/hc/en-us/articles/46914166185236-TuneCore-s-GenAI-Music-Content-Framework"]] },
+  { name: "CD Baby", stance: "banned", accepts: "No AI-generated content, even if the AI tool gives you a commercial license.",
+    disclose: "Not applicable (AI-generated content is not accepted).",
+    sources: [["CD Baby Help", "https://support.cdbaby.com/hc/en-us/articles/23638450756237-Understanding-Production-Sounds"], ["CD Baby Help", "https://support.cdbaby.com/hc/en-us/articles/41589514049037-Content-Policy-Rules"]] },
 ];
 
 const PLATFORM_SOURCES = [
@@ -341,6 +425,20 @@ const PLATFORM_SOURCES = [
   ["Qobuz — Qobuz rolls out a tag to flag AI-generated music (Sep 2026)", "https://community.qobuz.com/press-en/qobuz-rolls-out-a-tag-to-flag-ai-generated-music"],
   ["Qobuz — AI Charter", "https://community.qobuz.com/ai-charter"],
   ["Digital Music News — SoundCloud kicks off AI slop and spam crackdown (Nov 17, 2026)", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"],
+  ["Deezer Newsroom — AI music toggle lets users filter content (Oct 2026)", "https://newsroom-deezer.com/2026/10/deezer-ai-music-toggle/"],
+  ["Deezer — Free AI music detector", "https://www.deezer.com/explore/en-us/ai-music-detector/"],
+  ["Beatport Support — Beatport's stance on artificial intelligence", "https://support.beatport.com/hc/en-us/articles/52381231418004-Beatport-s-Stance-on-Artificial-Intelligence"],
+  ["Music Ally — Beatport bars tracks 'wholly or substantially generated by AI' (Aug 13, 2026)", "https://musically.com/2026/08/13/beatport-bars-tracks-wholly-or-substantially-generated-by-ai/"],
+  ["Billboard — How each music listening platform is treating AI music (updating)", "https://www.billboard.com/lists/how-each-music-listening-platform-treats-ai-music/"],
+  ["Digital Music News — Napster rolls out AI music creation (Jan 28, 2026)", "https://www.digitalmusicnews.com/2026/01/28/napster-ai-music-creation-rollout/"],
+  ["Rolling Stone — Napster is doing AI music now", "https://www.rollingstone.com/music/music-features/napster-ai-music-app-lawsuit-streaming-1235505716/"],
+  ["Irish Examiner — Streaming platforms failed to label AI-generated songs, leaked report shows (Dec 2026)", "https://www.irishexaminer.com/world/arid-41947204.html"],
+  ["DistroKid Help — What are AI Credits?", "https://support.distrokid.com/hc/en-us/articles/50784235803411-What-Are-AI-Credits"],
+  ["DistroKid Help — How to fill out AI Credits", "https://support.distrokid.com/hc/en-us/articles/50784709021971-How-to-Fill-Out-AI-Credits"],
+  ["Digital Music News — DistroKid asks creators if their music is AI-generated (May 14, 2026)", "https://www.digitalmusicnews.com/2026/05/14/distrokid-ai-credit-disclosure-what-it-looks-like/"],
+  ["TuneCore — GenAI music content framework", "https://support.tunecore.com/hc/en-us/articles/46914166185236-TuneCore-s-GenAI-Music-Content-Framework"],
+  ["CD Baby Help — Understanding production sounds", "https://support.cdbaby.com/hc/en-us/articles/23638450756237-Understanding-Production-Sounds"],
+  ["CD Baby Help — Content policy rules", "https://support.cdbaby.com/hc/en-us/articles/41589514049037-Content-Policy-Rules"],
 ];
 
 const RESEARCH_SOURCES = [
@@ -362,8 +460,8 @@ const ext = (text, href) => `<a href="${esc(href)}" target="_blank" rel="norefer
 const ns = (t = "Not stated in our source") => `<span class="ns">${esc(t)}</span>`;
 const cell = v => v === null ? ns() : (typeof v === "object" ? ns(v.ns) : esc(v));
 const placeholder = t => `<span class="placeholder">[Placeholder: ${esc(t)}]</span>`;
-const pageShell = (title, lede, body) =>
-  `<main><h1 class="display page-title">${esc(title)}</h1>${lede ? `<div class="lede">${lede}</div>` : ""}<div class="body">${body}</div></main>`;
+const pageShell = (title, lede, body, cls = "") =>
+  `<main${cls ? ` class="${cls}"` : ""}><h1 class="display page-title">${esc(title)}</h1>${lede ? `<div class="lede">${lede}</div>` : ""}<div class="body">${body}</div></main>`;
 
 /* ---------- pages ---------- */
 function Home() {
@@ -412,19 +510,46 @@ function Guide() {
   );
 }
 
+let stanceFilter = "all";
+const stanceName = id => STANCES.find(s => s.id === id).name;
+const badge = id => `<span class="stance stance-${id}">${esc(stanceName(id))}</span>`;
+const srcList = sources => `<ul class="src-list">${sources.map(s => `<li>${ext(...s)}</li>`).join("")}</ul>`;
+
 function Compare() {
-  const rows = POLICIES.map(p => `<tr>
-    <th scope="row">${esc(p.platform)}</th>
-    <td>${cell(p.label)}</td><td>${cell(p.disclose)}</td><td>${cell(p.report)}</td>
-    <td><ul class="src-list">${p.sources.map(s => `<li>${ext(...s)}</li>`).join("")}</ul></td>
+  const shown = POLICIES.filter(p => stanceFilter === "all" || p.stance === stanceFilter);
+  const count = id => POLICIES.filter(p => p.stance === id).length;
+  const filters = [{ id: "all", name: "All", n: POLICIES.length }, ...STANCES.map(s => ({ ...s, n: count(s.id) }))];
+  const rows = shown.map(p => `<tr>
+    <th scope="row">${esc(p.platform)}<div class="stance-cell">${badge(p.stance)}</div></th>
+    <td>${cell(p.label)}</td><td>${cell(p.disclose)}</td><td>${cell(p.money)}</td><td>${cell(p.report)}</td>
+    <td>${srcList(p.sources)}</td>
     <td class="nowrap">${cell(p.checked)}</td></tr>`).join("");
+  const distRows = DISTRIBUTORS.map(d => `<tr>
+    <th scope="row">${esc(d.name)}<div class="stance-cell">${badge(d.stance)}</div></th>
+    <td>${esc(d.accepts)}</td><td>${esc(d.disclose)}</td><td>${srcList(d.sources)}</td><td class="nowrap">${CHECKED}</td></tr>`).join("");
   return pageShell("Policy Comparison",
     `<p class="small muted">Last updated: ${LAST_UPDATED}</p>`,
     `<p class="notice">Policies change often. Check each source for the latest.</p>
-     <div class="table-wrap"><table>
-       <thead><tr><th scope="col">Platform</th><th scope="col">How AI tracks are labeled</th><th scope="col">Must uploaders disclose AI use?</th><th scope="col">How can listeners report?</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
+
+     <h2 class="h2">At a glance</h2>
+     <p class="muted" style="margin-top:.5rem">How ${POLICIES.length} music services treat fully AI-generated music. Choose a group to filter the table.</p>
+     <div class="stance-filter" role="group" aria-label="Filter platforms by stance">${filters.map(f => `
+       <button type="button" data-stance="${f.id}" aria-pressed="${f.id === stanceFilter}">
+         ${f.id === "all" ? "" : `<span class="dot stance-${f.id}"></span>`}${esc(f.name)} <span class="n">${f.n}</span>
+       </button>`).join("")}</div>
+     <dl class="stance-key">${STANCES.map(s => `<div><dt>${badge(s.id)}</dt><dd>${esc(s.about)}</dd></div>`).join("")}</dl>
+
+     <div class="table-wrap" style="margin-top:1.5rem"><table class="policy-table">
+       <thead><tr><th scope="col">Platform</th><th scope="col">How AI tracks are labeled</th><th scope="col">Must uploaders disclose AI use?</th><th scope="col">Payouts &amp; recommendations</th><th scope="col">How can listeners report or filter?</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
        <tbody>${rows}</tbody></table></div>
-     <p class="small muted" style="margin-top:1rem">On phones, scroll the table sideways. “Not stated in our source” means our research didn't find this information — not that the platform has no rule.</p>`);
+     <p class="small muted" style="margin-top:1rem">On phones, scroll the table sideways. “Not stated in our source” means our research didn't find this information — not that the platform has no rule.</p>
+     <p class="small muted" style="margin-top:.5rem">Labels are not always applied. In December 2026, a leaked study by a major record company found fully AI-generated music with millions of plays unlabeled on Spotify, Apple Music, YouTube, Deezer and Tidal, and the same release labeled on one service but not another (${ext("Irish Examiner", "https://www.irishexaminer.com/world/arid-41947204.html")}).</p>
+
+     <h2 class="h2" style="margin-top:3.5rem">Distributors</h2>
+     <p class="muted" style="margin-top:.5rem">Independent musicians usually reach streaming services through a distributor, and each sets its own AI rules before a track reaches any store.</p>
+     <div class="table-wrap" style="margin-top:1.25rem"><table class="dist-table">
+       <thead><tr><th scope="col">Distributor</th><th scope="col">Does it accept AI music?</th><th scope="col">What you must disclose</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
+       <tbody>${distRows}</tbody></table></div>`, "wide");
 }
 
 // The three screens from the label study. The fictional track was made with AI vocals and
@@ -560,6 +685,13 @@ function render(scroll = true) {
 }
 
 app.addEventListener("click", e => {
+  const f = e.target.closest("[data-stance]");
+  if (f) {
+    stanceFilter = f.dataset.stance;
+    render(false);
+    app.querySelector(`[data-stance="${stanceFilter}"]`).focus();
+    return;
+  }
   const b = e.target.closest("[data-design]");
   if (!b) return;
   design = b.dataset.design;
