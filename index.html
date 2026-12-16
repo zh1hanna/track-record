@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track Record</title>
+<meta name="description" content="A plain-language guide to AI-generated slop in music and how streaming platforms are responding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --background: oklch(99% .004 85);
+  --foreground: oklch(20% .02 60);
+  --muted: oklch(96% .01 85);
+  --muted-foreground: oklch(45% .02 60);
+  --secondary: oklch(96% .01 85);
+  --border: oklch(90% .01 85);
+  --primary: oklch(42% .09 165);
+  --primary-foreground: oklch(99% 0 0);
+  --accent: oklch(93% .07 90);
+  --accent-foreground: oklch(30% .06 70);
+  --label: oklch(72% .15 70);
+  --label-foreground: oklch(18% .03 60);
+  --phone: oklch(20% .01 60);
+  --phone-muted: oklch(32% .01 60);
+  --phone-foreground: oklch(97% .005 85);
+  --radius: .5rem;
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--background); color: var(--foreground);
+  font-family: var(--font-sans); font-size: 1.125rem; line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: 0; background: none; color: inherit; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.display { font-family: var(--font-display); font-weight: 600; }
+.muted { color: var(--muted-foreground); }
+.small { font-size: .875rem; line-height: 1.25rem; }
+.relaxed { line-height: 1.625; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--border); background: var(--background); }
+.site-nav {
+  max-width: 56rem; margin: 0 auto; padding: 1rem 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem;
+}
+.site-nav .brand { margin-right: auto; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.75rem; }
+.site-nav .nav-link { font-size: .875rem; line-height: 1.25rem; color: var(--muted-foreground); transition: color .15s; }
+.site-nav .nav-link:hover, .site-nav .nav-link[aria-current="page"] { color: var(--foreground); }
+.site-nav .nav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Layout */
+main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.25rem; }
+main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+@media (min-width: 768px) {
+  main { padding-top: 4rem; padding-bottom: 4rem; }
+  main.home { padding-top: 5rem; padding-bottom: 5rem; }
+}
+.page-title { font-size: 2.25rem; line-height: 1.25; }
+.hero-title { font-size: 3rem; line-height: 1.25; margin-top: 1rem; }
+@media (min-width: 768px) { .page-title { font-size: 3rem; } .hero-title { font-size: 3.75rem; } }
+.lede { margin-top: 1rem; font-size: 1.125rem; line-height: 1.75rem; color: var(--muted-foreground); }
+.body { margin-top: 2.5rem; }
+.h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 2rem; }
+
+.link { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: break-word; }
+.btn-primary {
+  display: inline-block; margin-top: 2rem; padding: .75rem 1.5rem; border-radius: calc(var(--radius) - 2px);
+  background: var(--primary); color: var(--primary-foreground); font-weight: 600; transition: opacity .15s;
+}
+.btn-primary:hover { opacity: .9; }
+.placeholder {
+  border-radius: .25rem; background: var(--accent); color: var(--accent-foreground);
+  padding: .125rem .375rem; font-size: .875rem; line-height: 1.25rem;
+}
+
+/* Home */
+.hero-text { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.625; }
+.section { margin-top: 4rem; }
+.page-grid { margin-top: 1rem; display: grid; gap: .75rem; }
+@media (min-width: 640px) { .page-grid { grid-template-columns: 1fr 1fr; } }
+.page-grid a {
+  display: block; padding: .75rem 1rem; border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 2px); transition: border-color .15s;
+}
+.page-grid a:hover { border-color: var(--primary); }
+.divided > li + li { border-top: 1px solid var(--border); }
+.divided > li { padding: 1rem 0; }
+
+/* Guide */
+.guide-section { margin-bottom: 3.5rem; }
+.guide-section .h2 { font-size: 1.5rem; }
+@media (min-width: 768px) { .guide-section .h2 { font-size: 1.875rem; line-height: 2.25rem; } }
+.callout { margin-top: 1rem; border-left: 4px solid var(--primary); padding-left: 1rem; font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; }
+.prose { margin-top: 1rem; line-height: 1.625; }
+.prose > * + * { margin-top: 1rem; }
+.prose strong { font-weight: 600; }
+
+/* Compare */
+.notice { margin-bottom: 1.5rem; padding: .75rem 1rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); background: var(--secondary); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
+table { width: 100%; min-width: 900px; border-collapse: collapse; text-align: left; font-size: .875rem; line-height: 1.25rem; }
+thead { background: var(--secondary); }
+thead th { padding: .75rem 1rem; font-weight: 600; }
+tbody tr + tr { border-top: 1px solid var(--border); }
+tbody th, tbody td { padding: 1rem; vertical-align: top; }
+tbody th { font-weight: 600; }
+td.nowrap { white-space: nowrap; }
+.ns { color: var(--muted-foreground); font-style: italic; }
+.src-list > li + li { margin-top: .25rem; }
+
+/* Mockup */
+.seg { display: inline-flex; margin-bottom: 1.5rem; padding: .25rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
+.seg button { padding: .5rem 1rem; border-radius: .25rem; font-size: .875rem; line-height: 1.25rem; font-weight: 600; color: var(--muted-foreground); }
+.seg button[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); }
+.phone {
+  max-width: 24rem; margin: 0 auto; padding: 1.5rem; border-radius: 1rem;
+  background: var(--phone); color: var(--phone-foreground);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
+}
+.art { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; border-radius: var(--radius); background: var(--phone-muted); font-size: .875rem; opacity: .7; }
+.track { margin-top: 1.25rem; display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.track-title { font-size: 1.125rem; line-height: 1.75rem; font-weight: 600; }
+.track-artist { font-size: .875rem; line-height: 1.25rem; opacity: .7; }
+.pill { display: inline-block; padding: .25rem .75rem; border-radius: 9999px; background: var(--label); color: var(--label-foreground); font-size: .75rem; line-height: 1rem; font-weight: 600; }
+.label-b { margin-top: .75rem; padding: .5rem .75rem; border: 1px solid var(--label); border-radius: calc(var(--radius) - 2px); font-size: .875rem; line-height: 1.25rem; opacity: .8; }
+.label-c { margin-top: .75rem; font-size: .875rem; line-height: 1.25rem; opacity: .8; }
+.progress { margin-top: 1.25rem; height: .25rem; border-radius: 9999px; background: var(--phone-muted); }
+.progress > div { width: 33.333%; height: 100%; border-radius: 9999px; background: var(--phone-foreground); }
+.controls { margin-top: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 2rem; font-size: 1.5rem; }
+.play { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: var(--phone-foreground); color: var(--phone); }
+.card { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
+
+/* Updates */
+.timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; }
+.timeline > li + li { margin-top: 2rem; }
+
+/* Sources */
+.bullets { margin-top: 1rem; list-style: disc; padding-left: 1.25rem; }
+.bullets > li { line-height: 1.625; }
+.bullets > li + li { margin-top: .5rem; }
+.about { margin-top: 4rem; padding: 1.5rem; border-radius: calc(var(--radius) - 2px); background: var(--secondary); }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Main">
+    <a class="brand" href="#/">Track Record</a>
+    <a class="nav-link" href="#/guide">Guide</a>
+    <a class="nav-link" href="#/compare">Policy Comparison</a>
+    <a class="nav-link" href="#/mockup">Label Mockup</a>
+    <a class="nav-link" href="#/updates">Updates</a>
+    <a class="nav-link" href="#/sources">Sources &amp; About</a>
+  </nav>
+</header>
+<div id="app"></div>
+
+<script>
+const LAST_UPDATED = "May 1, 2026";
+
+const PAGES = [
+  ["/guide", "Guide"],
+  ["/compare", "Policy Comparison"],
+  ["/mockup", "Label Mockup"],
+  ["/updates", "Updates"],
+  ["/sources", "Sources & About"],
+];
+
+const UPDATES = [
+  { date: "Apr 30, 2026", platform: "Spotify", text: "Announced 'Verified by Spotify,' a badge that aims to identify (and boost) non-AI artists.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"] },
+  { date: "Around Mar 30, 2026", platform: "Amazon Music", text: "Still no AI-specific policy: AI music is allowed, with no disclosure or labeling. Amazon partners with Universal Music Group against 'unlawful AI-generated content.'", src: ["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"] },
+  { date: "Mar 5, 2026", platform: "Apple Music", text: "Introduced an optional AI-transparency tag for compositions, music videos, and tracks.", src: ["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"] },
+  { date: "Jan 13, 2026", platform: "Bandcamp", text: "Banned music generated wholly or in substantial part by AI, and AI impersonation of other artists.", src: ["Bandcamp Blog", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"] },
+  { date: "January 2026", platform: "TikTok", text: "Music terms ask creators to clearly disclose AI music videos and ban misleading AI voice and likeness use.", src: ["TikTok", "https://www.tiktok.com/legal/page/global/music-terms-us/en"] },
+  { date: "Nov 25, 2025", platform: "iHeartRadio", text: "Adopted a 'Guaranteed Human' policy banning AI music and synthetic hosts across 850+ stations and podcasts.", src: ["Billboard", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"] },
+  { date: "Oct 31, 2025", platform: "SoundCloud", text: "Distribution terms: 100% AI-generated recordings are not eligible for monetization.", src: ["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"] },
+  { date: "Sep 25, 2025", platform: "Spotify", text: "Added stricter impersonation rules, a spam filter for mass AI uploads, and AI disclosures in track credits.", src: ["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"] },
+];
+
+// null = "Not stated in our source"
+const POLICIES = [
+  { platform: "Spotify",
+    label: "AI-disclosure details (vocals, instrumentation, post-production) shown in track credits, using an industry standard called DDEX. A 'Verified by Spotify' badge is planned to identify non-AI artists. Spam tracks get tagged and not recommended.",
+    disclose: "Labels and distributors can indicate how AI was used. Our source does not say it is mandatory.",
+    report: null,
+    sources: [["Spotify Newsroom", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"], ["Spotify Newsroom", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"]],
+    checked: "May 1, 2026" },
+  { platform: "Apple Music",
+    label: "Optional AI-transparency tag at composition, music video, or track level. If omitted, no AI use is assumed.",
+    disclose: "Optional. No threshold for how much AI use triggers the tag.",
+    report: null,
+    sources: [["Billboard", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"], ["Apple", "https://help.apple.com/itc/musicspec/en.lproj/static.html#itc407a81254"]],
+    checked: null },
+  { platform: "Amazon Music",
+    label: "No known AI detection or labeling system.",
+    disclose: "No — artists do not need to disclose AI use in metadata.",
+    report: null,
+    sources: [["Dynamoi", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"]],
+    checked: "Apr 21, 2026" },
+  { platform: "Bandcamp",
+    label: "Not labeled — music made wholly or in substantial part by AI is not permitted.",
+    disclose: "Not applicable (AI-made music is banned).",
+    report: "Users are asked to report music they suspect breaks the policy.",
+    sources: [["Bandcamp Blog", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"], ["Bandcamp", "https://get.bandcamp.help/hc/en-us/articles/23005947027991-Bandcamp-s-Acceptable-Use-and-Moderation-policy"]],
+    checked: "Apr 2, 2026" },
+  { platform: "SoundCloud",
+    label: null,
+    disclose: null,
+    report: { ns: "Not stated in our source. Tracks that are 100% AI-generated cannot be monetized; AI impersonation can be taken down." },
+    sources: [["SoundCloud", "https://soundcloud.com/pages/artist/distribution-terms"]],
+    checked: null },
+  { platform: "TikTok",
+    label: "Creators can add an AI-generated content label. TikTok is labeling AI content with Content Credentials (C2PA standard).",
+    disclose: "Yes — uploaders of AI music videos should disclose via captions or hashtags (e.g. 'AI generated music').",
+    report: null,
+    sources: [["TikTok", "https://www.tiktok.com/legal/page/global/music-terms-us/en"], ["TikTok Support", "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content"], ["TikTok Newsroom", "https://newsroom.tiktok.com/partnering-with-our-industry-to-advance-ai-transparency-and-literacy?lang=en"]],
+    checked: "Apr 3, 2026" },
+  { platform: "iHeartRadio",
+    label: "Not labeled — 'Guaranteed Human' policy bans AI-generated music and synthetic on-air personalities.",
+    disclose: "Not applicable (AI-made music is banned).",
+    report: null,
+    sources: [["Billboard", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"], ["LA Times", "https://www.latimes.com/entertainment-arts/business/story/2025-11-25/iheartradio-ai-djs-guaranteed-human-what-it-means"]],
+    checked: null },
+  { platform: "Anghami",
+    label: "Policy unclear. Anghami offers AI-generated podcasts and AI music features to users.",
+    disclose: null,
+    report: null,
+    sources: [["Anghami Support", "https://support.anghami.com/hc/en-us/articles/6008598191770-What-Are-the-Features-of-Anghami-Gold"], ["Music Business Worldwide", "https://www.musicbusinessworldwide.com/spotify-rival-anghami-doubles-down-on-artificial-intelligence-with-ai-powered-podcast-and-newsroom/"]],
+    checked: "Apr 21, 2026" },
+  { platform: "Pandora",
+    label: "No stated policy.",
+    disclose: null,
+    report: "No mechanism stated. Users on Pandora's forum have asked for a way to report or tag AI music.",
+    sources: [["Pandora Community", "https://community.pandora.com/t5/My-Collection/Reporting-AI-Slop/td-p/176905"]],
+    checked: null },
+];
+
+const PLATFORM_SOURCES = [
+  ["Bandcamp Blog — Keeping Bandcamp human (Jan 13, 2026)", "https://blog.bandcamp.com/2026/01/13/keeping-bandcamp-human/"],
+  ["Bandcamp — Acceptable Use and Moderation policy", "https://get.bandcamp.help/hc/en-us/articles/23005947027991-Bandcamp-s-Acceptable-Use-and-Moderation-policy"],
+  ["UMAW — News, January 2026", "https://weareumaw.org/news/umaw-news-january-2026"],
+  ["Patreon — Community guidelines", "https://www.patreon.com/policy/guidelines"],
+  ["Dynamoi — Is AI music allowed on Amazon Music?", "https://dynamoi.com/learn/faqs/is-ai-music-allowed-on-amazon-music"],
+  ["Anghami Support — What are the features of Anghami Gold", "https://support.anghami.com/hc/en-us/articles/6008598191770-What-Are-the-Features-of-Anghami-Gold"],
+  ["Music Business Worldwide — Anghami doubles down on AI", "https://www.musicbusinessworldwide.com/spotify-rival-anghami-doubles-down-on-artificial-intelligence-with-ai-powered-podcast-and-newsroom/"],
+  ["Billboard — Apple Music introduces tagging for AI songs (Mar 5, 2026)", "https://www.billboard.com/pro/apple-music-introduces-ai-song-tagging/"],
+  ["Apple — Music specification (AI transparency tag)", "https://help.apple.com/itc/musicspec/en.lproj/static.html#itc407a81254"],
+  ["TikTok — Music terms (US)", "https://www.tiktok.com/legal/page/global/music-terms-us/en"],
+  ["TikTok Support — AI-generated content", "https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content"],
+  ["TikTok Newsroom — Advancing AI transparency and literacy (May 9, 2024)", "https://newsroom.tiktok.com/partnering-with-our-industry-to-advance-ai-transparency-and-literacy?lang=en"],
+  ["Billboard — iHeartRadio bans AI music, podcasts & radio DJs (Nov 25, 2025)", "https://www.billboard.com/pro/iheartradio-bans-ai-music-podcasts-radio-djs-new-program/"],
+  ["LA Times — iHeartRadio 'Guaranteed Human' (Nov 25, 2025)", "https://www.latimes.com/entertainment-arts/business/story/2025-11-25/iheartradio-ai-djs-guaranteed-human-what-it-means"],
+  ["Pandora Community — Reporting AI slop", "https://community.pandora.com/t5/My-Collection/Reporting-AI-Slop/td-p/176905"],
+  ["SoundCloud — Distribution terms (updated Oct 31, 2025)", "https://soundcloud.com/pages/artist/distribution-terms"],
+  ["Spotify Newsroom — Spotify strengthens AI protections (Sep 25, 2025)", "https://newsroom.spotify.com/2025-09-25/spotify-strengthens-ai-protections/"],
+  ["Spotify Newsroom — Verified by Spotify badge (Apr 30, 2026)", "https://newsroom.spotify.com/2026-04-30/verified-by-spotify-badge-artist-details/"],
+];
+
+const RESEARCH_SOURCES = [
+  ["Costa, G. A. (2026). What is AI slop? An interdisciplinary approach. London Interdisciplinary School.", null],
+  ["Madsen & Puyt (2025). The 7Vs of AI Slop: A Typology of Generative Waste. SSRN.", "https://doi.org/10.2139/ssrn.5558018"],
+  ["Gallegos et al. (2025). Labeling AI-generated content may not change its persuasiveness. Stanford HAI.", "https://hai.stanford.edu/policy/labeling-ai-generated-content-may-not-change-its-persuasiveness"],
+  ["Morreale et al. (2025). Reductive, exclusionary, normalising: The limits of generative AI music. TISMIR.", "https://doi.org/10.5334/tismir.256"],
+  ["Neu, M. (2026). AI slop coming for music. Reprtoir.", "https://www.reprtoir.com/blog/ai-slop-music"],
+  ["U.S. Attorney's Office, SDNY (2024). North Carolina musician charged with music streaming fraud aided by AI.", "https://www.justice.gov/usao-sdny/pr/north-carolina-musician-charged-music-streaming-fraud-aided-artificial-intelligence"],
+  ["U.S. Attorney's Office, SDNY (2026). North Carolina man pleads guilty to music streaming fraud aided by AI.", "https://www.justice.gov/usao-sdny/pr/north-carolina-man-pleads-guilty-music-streaming-fraud-aided-artificial-intelligence-0"],
+  ["Weedon, François & Ponak (2026). AI slop and the information ecosystem. Columbia SIPA. [Link missing in literature review]", null],
+  ["Chen, J. (2026). The 'TRAIN Act': Forcing transparency in AI training data. Berkeley Technology Law Journal Blog.", "https://btlj.org/2026/05/the-train-act-forcing-transparency-in-ai-training-data/"],
+  ["Office of Senator Chris Coons (2026). NO FAKES Act fact sheet.", "https://www.coons.senate.gov/wp-content/uploads/media/doc/no_fakes_act_one-pager.pdf"],
+];
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ext = (text, href) => `<a href="${esc(href)}" target="_blank" rel="noreferrer" class="link">${esc(text)}</a>`;
+const ns = (t = "Not stated in our source") => `<span class="ns">${esc(t)}</span>`;
+const cell = v => v === null ? ns() : (typeof v === "object" ? ns(v.ns) : esc(v));
+const placeholder = t => `<span class="placeholder">[Placeholder: ${esc(t)}]</span>`;
+const pageShell = (title, lede, body) =>
+  `<main><h1 class="display page-title">${esc(title)}</h1>${lede ? `<div class="lede">${lede}</div>` : ""}<div class="body">${body}</div></main>`;
+
+/* ---------- pages ---------- */
+function Home() {
+  return `<main class="home">
+    <p class="small muted">Last updated: ${LAST_UPDATED}</p>
+    <h1 class="display hero-title">Track Record</h1>
+    <p class="hero-text">A plain-language guide to AI-generated "slop" in music — low-effort tracks made in bulk to earn streams — and how streaming platforms are responding. It's for curious listeners and for musicians wondering what AI tracks mean for them. Where the evidence is unclear, we say so.</p>
+    <a class="btn-primary" href="#/guide">Start here →</a>
+    <section class="section">
+      <h2 class="h2">Pages</h2>
+      <ul class="page-grid">${PAGES.map(([h, l]) => `<li><a href="#${h}">${esc(l)}</a></li>`).join("")}</ul>
+    </section>
+    <section class="section">
+      <h2 class="h2">Recent updates</h2>
+      <ul class="divided" style="margin-top:1rem">${UPDATES.slice(0, 3).map(u => `
+        <li><p class="small muted">${esc(u.date)} · ${esc(u.platform)}</p>
+        <p style="margin-top:.25rem">${esc(u.text)} ${ext(...u.src)}</p></li>`).join("")}
+      </ul>
+      <a class="link" style="display:inline-block;margin-top:.5rem" href="#/updates">All updates</a>
+    </section>
+  </main>`;
+}
+
+function Guide() {
+  const sec = (title, callout, body) => `<section class="guide-section">
+    <h2 class="h2">${esc(title)}</h2><p class="callout">${esc(callout)}</p><div class="prose">${body}</div></section>`;
+  return pageShell("The Guide",
+    "Four short sections, based on a literature review of research on AI music. Full references are on the Sources page.",
+    sec(`What does "AI slop" mean, and why is the term disputed?`,
+      "“Slop” usually means low-quality content mass-produced to make money — but there's no single agreed definition.",
+      `<p>It helps to separate three things. <strong>AI-generated music</strong> is made entirely with AI tools. <strong>AI-assisted music</strong> is when an artist uses AI as a tool — say, for suggestions on structure or style — without replacing their own creativity. <strong>Slop</strong> is defined by its purpose: mass production and monetization. Telltale patterns include many tracks released in a short time, vague artist identities, little or no verified social media, and songs made to land in background playlists (Neu, 2026).</p>
+       <p>The term took off in 2024 but had no formal academic definition until recently. One researcher argues slop's defining feature is poor quality, not the fact that AI made it (Costa, 2026). Others locate it in the money incentives behind it, or in questions of labor.</p>`) +
+    sec("Why it matters for music and the people who make it",
+      "Slop can quietly take money from real artists, because most platforms pay from one shared pool.",
+      `<p>Most streaming services pay royalties "pro-rata": all revenue goes into a pool and is split by each track's share of total streams. So every fake stream shrinks what legitimate artists get. In the first U.S. criminal case of its kind, a musician used AI to make hundreds of thousands of songs and bots to stream them billions of times, getting over $10 million in royalties; he pleaded guilty in March 2026.</p>
+       <p>Deezer's detection system reported fully AI-generated uploads rising from about 10,000 a day in 2025 to 75,000 by April 2026, with up to 85% of streams on those tracks being fraudulent. Apple Music reported flagging about two billion fraudulent streams in 2025 — roughly $17 million in royalties.</p>`) +
+    sec("Where experts disagree",
+      "Researchers disagree on how to define slop, whether it can be detected, and whether labels actually help.",
+      `<p><strong>Detection:</strong> a tool that just flags "made by AI" could penalize good AI-assisted work, which isn't the real target. In one study of written text, slop differed from other text only slightly, suggesting current detection is weak (Costa, 2026).</p>
+       <p><strong>Labels:</strong> one study found that telling people content was AI-made changed what they believed about how it was created, but not how persuasive or engaging they found it (Gallegos et al., 2025). If that holds for music, AI tags may meet transparency goals without fixing the underlying harms. No study has yet tested this with listeners on a streaming service.</p>
+       <p><strong>Measurement:</strong> researchers lack shared baselines for wider harms — like lost income or eroding trust — partly because platforms restrict access to their data.</p>`) +
+    sec("What listeners and musicians can do",
+      "Learn the warning signs, check each platform's rules, and use reporting tools where they exist.",
+      `<p>Watch for the patterns above: floods of releases, generic artist names, no real-world presence. Platform rules vary a lot — some ban AI music, some ask for disclosure, some have no policy. See the <a class="link" href="#/compare">Policy Comparison</a> for details and sources.</p>
+       <p>Where reporting exists (for example, Bandcamp asks users to report suspected violations), use it. ${placeholder("the literature review does not give specific advice for listeners or musicians — add recommendations here.")}</p>`)
+  );
+}
+
+function Compare() {
+  const rows = POLICIES.map(p => `<tr>
+    <th scope="row">${esc(p.platform)}</th>
+    <td>${cell(p.label)}</td><td>${cell(p.disclose)}</td><td>${cell(p.report)}</td>
+    <td><ul class="src-list">${p.sources.map(s => `<li>${ext(...s)}</li>`).join("")}</ul></td>
+    <td class="nowrap">${cell(p.checked)}</td></tr>`).join("");
+  return pageShell("Policy Comparison",
+    `<p class="small muted">Last updated: ${LAST_UPDATED}</p>`,
+    `<p class="notice">Policies change often. Check each source for the latest.</p>
+     <div class="table-wrap"><table>
+       <thead><tr><th scope="col">Platform</th><th scope="col">How AI tracks are labeled</th><th scope="col">Must uploaders disclose AI use?</th><th scope="col">How can listeners report?</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
+       <tbody>${rows}</tbody></table></div>
+     <p class="small muted" style="margin-top:1rem">On phones, scroll the table sideways. “Not stated in our source” means our research didn't find this information — not that the platform has no rule.</p>`);
+}
+
+let design = "A";
+function Mockup() {
+  const label = {
+    A: "",
+    B: `<p class="label-b">AI used in: vocals · instrumentation</p>`,
+    C: `<p class="label-c">ⓘ This track may include AI-generated content</p>`,
+  }[design];
+  return pageShell("Label Mockup",
+    "A pretend streaming-app page. Switch between three label designs and notice what each one tells you.",
+    `<div role="radiogroup" aria-label="Label design" class="seg">${["A", "B", "C"].map(d =>
+        `<button role="radio" data-design="${d}" aria-checked="${d === design}" tabindex="${d === design ? 0 : -1}">Design ${d}</button>`).join("")}</div>
+     <p class="small" style="margin-bottom:1.5rem">${placeholder(`description of Design ${design} — the designs shown are neutral stand-ins until you provide your descriptions`)}</p>
+     <div class="phone">
+       <div class="art">Album art</div>
+       <div class="track"><div><p class="track-title">Track Title</p><p class="track-artist">Artist Name</p></div>${design === "A" ? `<span class="pill">AI</span>` : ""}</div>
+       ${label}
+       <div class="progress"><div></div></div>
+       <div class="controls" aria-hidden="true"><span>⏮</span><span class="play">▶</span><span>⏭</span></div>
+     </div>
+     <section class="card">
+       <h2 class="h2">What does this label tell you?</h2>
+       <p class="muted" style="margin-top:.5rem">Share your reaction to Design ${design} in a short form.</p>
+       <p style="margin-top:1rem">${placeholder("Google Form link")}</p>
+     </section>`);
+}
+
+function Updates() {
+  return pageShell("Updates", "Changes to platform policies, newest first.",
+    `<ol class="timeline">${UPDATES.map(u => `<li>
+      <p class="small muted"><time>${esc(u.date)}</time></p>
+      <p class="display" style="font-size:1.25rem;line-height:1.75rem">${esc(u.platform)}</p>
+      <p class="relaxed" style="margin-top:.25rem">${esc(u.text)}</p>
+      <p class="small" style="margin-top:.25rem">Source: ${ext(...u.src)}</p></li>`).join("")}</ol>`);
+}
+
+function Sources() {
+  const list = items => `<ul class="bullets">${items.map(([t, h]) => `<li>${h ? ext(t, h) : `<span>${esc(t)}</span>`}</li>`).join("")}</ul>`;
+  return pageShell("Sources and About", "",
+    `<h2 class="h2">Platform sources</h2>${list(PLATFORM_SOURCES)}
+     <h2 class="h2" style="margin-top:3rem">Research sources</h2>${list(RESEARCH_SOURCES)}
+     <section class="about">
+       <h2 class="h2">About</h2>
+       <p class="relaxed" style="margin-top:.75rem">Made by Zhihanna Liu, a Stanford student, based on a literature review for Shane Culloty at the McCoy Family Center for Ethics.</p>
+       <p style="margin-top:.75rem">Contact: <a href="mailto:zhihannaliu@stanford.edu" class="link">zhihannaliu@stanford.edu</a></p>
+     </section>`);
+}
+
+/* ---------- router ---------- */
+const ROUTES = {
+  "/": [Home, "Track Record — AI slop in music, explained"],
+  "/guide": [Guide, "Guide: What is AI slop in music? — Track Record"],
+  "/compare": [Compare, "Policy Comparison: AI music on streaming platforms — Track Record"],
+  "/mockup": [Mockup, "Label Mockup: AI labels on a track page — Track Record"],
+  "/updates": [Updates, "Updates: AI music policy changes — Track Record"],
+  "/sources": [Sources, "Sources and About — Track Record"],
+};
+const app = document.getElementById("app");
+const currentPath = () => { const p = location.hash.replace(/^#/, "") || "/"; return ROUTES[p] ? p : "/"; };
+
+function render(scroll = true) {
+  const path = currentPath();
+  const [view, title] = ROUTES[path];
+  app.innerHTML = view();
+  document.title = title;
+  document.querySelectorAll(".site-nav a").forEach(a => {
+    const on = a.getAttribute("href") === "#" + path;
+    on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  if (scroll) window.scrollTo(0, 0);
+}
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-design]");
+  if (!b) return;
+  design = b.dataset.design;
+  render(false);
+  app.querySelector(`[data-design="${design}"]`).focus();
+});
+app.addEventListener("keydown", e => {
+  if (!e.target.matches("[data-design]") || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  const ds = ["A", "B", "C"], step = e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 1;
+  design = ds[(ds.indexOf(design) + step + 3) % 3];
+  render(false);
+  app.querySelector(`[data-design="${design}"]`).focus();
+});
+window.addEventListener("hashchange", () => render());
+render();
+</script>
+</body>
+</html>
