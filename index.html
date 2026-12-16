@@ -49,7 +49,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 /* Header */
 .site-header { border-bottom: 1px solid var(--border); background: var(--background); }
 .site-nav {
-  max-width: 56rem; margin: 0 auto; padding: 1rem 1.25rem;
+  max-width: 76rem; margin: 0 auto; padding: 1rem 1.25rem;
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem;
 }
 .site-nav .brand { margin-right: auto; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.75rem; }
@@ -89,6 +89,28 @@ main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .section { margin-top: 4rem; }
 .page-grid { margin-top: 1rem; display: grid; gap: .75rem; }
 @media (min-width: 640px) { .page-grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hero { display: grid; gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .hero { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; } }
+.hero-text { max-width: 44rem; }
+.glance { display: block; padding: 1.5rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card, #fff); transition: border-color .15s; }
+.glance:hover { border-color: var(--primary); }
+.glance-n { font-size: 1.125rem; font-weight: 600; }
+.glance-n .display { font-size: 2.75rem; line-height: 1; margin-right: .375rem; color: var(--primary); }
+.glance-rows { margin-top: 1.25rem; display: grid; gap: .625rem; }
+.glance-row { display: grid; grid-template-columns: 7.25rem minmax(0, 1fr) 1.5rem; align-items: center; gap: .625rem; }
+.glance-bar { height: .5rem; border-radius: 9999px; background: var(--muted); overflow: hidden; }
+.glance-bar span { display: block; height: 100%; border-radius: 9999px; }
+.glance-bar .stance-banned { background: oklch(55% .15 25); }
+.glance-bar .stance-restricted { background: oklch(70% .13 75); }
+.glance-bar .stance-labeled { background: var(--primary); }
+.glance-bar .stance-none { background: oklch(70% .01 60); }
+.glance-bar .stance-ai-first { background: oklch(55% .12 290); }
+.glance-count { text-align: right; font-weight: 600; font-size: .9375rem; }
+.glance-link { margin-top: 1.25rem; color: var(--primary); font-weight: 600; font-size: .9375rem; }
+.update-cards { margin-top: 1rem; display: grid; gap: 1rem; }
+@media (min-width: 900px) { .update-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.update-cards > li { padding: 1.25rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); line-height: 1.55; }
 .page-grid a {
   display: block; padding: .75rem 1rem; border: 1px solid var(--border);
   border-radius: calc(var(--radius) - 2px); transition: border-color .15s;
@@ -240,8 +262,8 @@ const PAGES = [
 
 const UPDATES = [
   { date: "Dec 7, 2026", platform: "Industry", text: "A leaked study by a major record company, reported by the Guardian, found fully AI-generated music with millions of plays unlabeled on Spotify, Apple Music, YouTube, Deezer and Tidal. It rated Deezer's labeling the most consistent.", src: ["Irish Examiner", "https://www.irishexaminer.com/world/arid-41947204.html"] },
-  { date: "Dec 2, 2026", platform: "Instagram & Facebook", text: "Meta began requiring labels on realistic AI-generated images, video and audio. Unlabeled realistic content is left out of Explore and Reels recommendations.", src: ["Engadget", "https://www.engadget.com/2333080/meta-will-start-penalizing-accounts-that-dont-label-realistic-ai-content/"] },
   { date: "Dec 4, 2026", platform: "YouTube", text: "Began excluding fully AI-generated tracks from YouTube Premium and YouTube Music subscription payouts. The tracks stay on the platform and can still earn from ads. Also announced a tool that detects AI copies of artists' singing voices.", src: ["YouTube Blog", "https://blog.youtube/news-and-events/youtube-ai-music-artist-protections/"] },
+  { date: "Dec 2, 2026", platform: "Instagram & Facebook", text: "Meta began requiring labels on realistic AI-generated images, video and audio. Unlabeled realistic content is left out of Explore and Reels recommendations.", src: ["Engadget", "https://www.engadget.com/2333080/meta-will-start-penalizing-accounts-that-dont-label-realistic-ai-content/"] },
   { date: "Nov 26, 2026", platform: "Melon", text: "An AI-made song reached No. 1 on a Korean chart, while Melon and other Korean services still have no AI labels for listeners.", src: ["Korea Times", "https://www.koreatimes.co.kr/entertainment/music/20261126/ai-music-tops-local-chart-what-you-need-to-know"] },
   { date: "Nov 24, 2026", platform: "Tidal", text: "Announced a ban on wholly AI-generated music: from Dec 9, such tracks are rejected and removed, and distributors may not deliver them. AI-assisted tracks are still allowed. Tidal said 43% of tracks delivered in the previous 90 days were wholly AI-generated.", src: ["Tidal Magazine", "https://tidal.com/magazine/article/ai-music-is-banned/1-99745"] },
   { date: "Nov 17, 2026", platform: "SoundCloud", text: "Added 'AI Abuse' rules: no mass-producing near-duplicate tracks, using AI to inflate plays, deepfakes, or passing off AI work as human-made. Penalties include upload limits, suspension and withheld royalties.", src: ["Digital Music News", "https://www.digitalmusicnews.com/2026/11/17/soundcloud-ai-slop-crackdown/"] },
@@ -526,22 +548,36 @@ const pageShell = (title, lede, body, cls = "") =>
 
 /* ---------- pages ---------- */
 function Home() {
-  return `<main class="home">
-    <p class="small muted">Last updated: ${LAST_UPDATED}</p>
-    <h1 class="display hero-title">Track Record</h1>
-    <p class="hero-text">A plain-language guide to AI-generated "slop" in music — low-effort tracks made in bulk to earn streams — and how streaming platforms are responding. It's for curious listeners and for musicians wondering what AI tracks mean for them. Where the evidence is unclear, we say so.</p>
-    <a class="btn-primary" href="#guide">Start here →</a>
+  const count = id => POLICIES.filter(p => p.stance === id).length;
+  const most = Math.max(...STANCES.map(x => count(x.id)));
+  return `<main class="home wide">
+    <div class="hero">
+      <div>
+        <p class="small muted">Last updated: ${LAST_UPDATED}</p>
+        <h1 class="display hero-title">Track Record</h1>
+        <p class="hero-text">A plain-language guide to AI-generated "slop" in music — low-effort tracks made in bulk to earn streams — and how streaming platforms are responding. It's for curious listeners and for musicians wondering what AI tracks mean for them. Where the evidence is unclear, we say so.</p>
+        <a class="btn-primary" href="#guide">Start here →</a>
+      </div>
+      <a class="glance" href="#compare">
+        <p class="glance-n"><span class="display">${POLICIES.length}</span> music platforms tracked</p>
+        <p class="small muted">How each treats fully AI-generated music</p>
+        <div class="glance-rows">${STANCES.map(x => `
+          <div class="glance-row"><span>${badge(x.id)}</span><span class="glance-bar"><span class="stance-${x.id}" style="width:${count(x.id) / most * 100}%"></span></span><span class="glance-count">${count(x.id)}</span></div>`).join("")}
+        </div>
+        <p class="glance-link">See the policy comparison →</p>
+      </a>
+    </div>
     <section class="section">
       <h2 class="h2">Pages</h2>
       <ul class="page-grid">${PAGES.map(([h, l]) => `<li><a href="#${h.slice(1)}">${esc(l)}</a></li>`).join("")}</ul>
     </section>
     <section class="section">
       <h2 class="h2">Recent updates</h2>
-      <ul class="divided" style="margin-top:1rem">${UPDATES.slice(0, 3).map(u => `
+      <ul class="update-cards">${UPDATES.slice(0, 3).map(u => `
         <li><p class="small muted">${esc(u.date)} · ${esc(u.platform)}</p>
-        <p style="margin-top:.25rem">${esc(u.text)} ${ext(...u.src)}</p></li>`).join("")}
+        <p style="margin-top:.375rem">${esc(u.text)} ${ext(...u.src)}</p></li>`).join("")}
       </ul>
-      <a class="link" style="display:inline-block;margin-top:.5rem" href="#updates">All updates</a>
+      <a class="link" style="display:inline-block;margin-top:1rem" href="#updates">All updates</a>
     </section>
   </main>`;
 }
