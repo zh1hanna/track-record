@@ -58,9 +58,8 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .site-nav .nav-link[aria-current="page"] { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Layout */
-main { max-width: 48rem; margin: 0 auto; padding: 3rem 1.25rem; }
-main.wide { max-width: 76rem; }
-main.wide .lede, main.wide .notice, main.wide .narrow { max-width: 45.5rem; }
+main { max-width: 76rem; margin: 0 auto; padding: 3rem 1.25rem; }
+main .lede, main .notice { max-width: 45.5rem; }
 main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 @media (min-width: 768px) {
   main { padding-top: 4rem; padding-bottom: 4rem; }
@@ -127,6 +126,16 @@ main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 .prose { margin-top: 1rem; line-height: 1.625; }
 .prose > * + * { margin-top: 1rem; }
 .prose strong { font-weight: 600; }
+.prose { max-width: 46rem; }
+@media (min-width: 960px) {
+  .guide-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3.5rem; align-items: start; }
+  .gs-head { position: sticky; top: 1.5rem; }
+  .guide-section .prose { margin-top: 0; }
+}
+.src-columns .bullets { margin-top: 1rem; }
+@media (min-width: 900px) { .src-columns .bullets { columns: 2; column-gap: 3rem; } .src-columns .bullets > li { break-inside: avoid; } }
+.src-split { margin-top: 3.5rem; display: grid; gap: 3rem; align-items: start; }
+@media (min-width: 900px) { .src-split { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
 .advice { list-style: disc; padding-left: 1.25rem; }
 .advice > li + li { margin-top: .5rem; }
 .prose .advice { margin-top: .5rem; }
@@ -210,6 +219,10 @@ table.dist-table { min-width: 760px; }
 .play { display: flex; align-items: center; justify-content: center; width: 3.5rem; height: 3.5rem; border-radius: 9999px; background: var(--ph-ink); color: var(--ph); }
 .play svg { width: 1.6rem; height: 1.6rem; margin-left: .15rem; }
 .results { margin-top: 3.5rem; }
+@media (min-width: 1024px) {
+  .mock-layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .mock-layout .results { margin-top: 0; }
+}
 .result-grid { margin-top: 1.5rem; display: grid; gap: 1rem; }
 @media (min-width: 640px) { .result-grid { grid-template-columns: 1fr 1fr; } }
 .result { padding: 1.25rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
@@ -226,14 +239,18 @@ table.dist-table { min-width: 760px; }
 .card { margin-top: 3rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
 
 /* Updates */
-.timeline { border-left: 2px solid var(--border); padding-left: 1.5rem; }
-.timeline > li + li { margin-top: 2rem; }
+.year { margin-top: 3rem; }
+.body > .year:first-child { margin-top: 0; }
+.update-grid { margin-top: 1rem; display: grid; gap: 1rem; }
+@media (min-width: 700px) { .update-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .update-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.update-grid > li { padding: 1.25rem; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); }
 
 /* Sources */
 .bullets { margin-top: 1rem; list-style: disc; padding-left: 1.25rem; }
 .bullets > li { line-height: 1.625; }
 .bullets > li + li { margin-top: .5rem; }
-.about { margin-top: 4rem; padding: 1.5rem; border-radius: calc(var(--radius) - 2px); background: var(--secondary); }
+.about { padding: 1.5rem; border-radius: calc(var(--radius) - 2px); background: var(--secondary); }
 </style>
 </head>
 <body>
@@ -550,7 +567,7 @@ const pageShell = (title, lede, body, cls = "") =>
 function Home() {
   const count = id => POLICIES.filter(p => p.stance === id).length;
   const most = Math.max(...STANCES.map(x => count(x.id)));
-  return `<main class="home wide">
+  return `<main class="home">
     <div class="hero">
       <div>
         <p class="small muted">Last updated: ${LAST_UPDATED}</p>
@@ -584,7 +601,7 @@ function Home() {
 
 function Guide() {
   const sec = (title, callout, body) => `<section class="guide-section">
-    <h2 class="h2">${esc(title)}</h2><p class="callout">${esc(callout)}</p><div class="prose">${body}</div></section>`;
+    <div class="gs-head"><h2 class="h2">${esc(title)}</h2><p class="callout">${esc(callout)}</p></div><div class="prose">${body}</div></section>`;
   return pageShell("The Guide",
     "Four short sections, based on a literature review of research on AI music. Full references are on the Sources page.",
     sec(`What does "AI slop" mean, and why is the term disputed?`,
@@ -658,7 +675,7 @@ function Compare() {
      <p class="muted" style="margin-top:.5rem">Independent musicians usually reach streaming services through a distributor, and each sets its own AI rules before a track reaches any store.</p>
      <div class="table-wrap" style="margin-top:1.25rem"><table class="dist-table">
        <thead><tr><th scope="col">Distributor</th><th scope="col">Does it accept AI music?</th><th scope="col">What you must disclose</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
-       <tbody>${distRows}</tbody></table></div>`, "wide");
+       <tbody>${distRows}</tbody></table></div>`);
 }
 
 // The three screens from the label study. The fictional track was made with AI vocals and
@@ -707,7 +724,8 @@ function Mockup() {
   const of5 = v => `${v} of ${STUDY.n}`;
   return pageShell("Label Mockup",
     "A pretend streaming-app page. Switch between the three label designs from our study and notice what each one tells you.",
-    `<div role="radiogroup" aria-label="Label design" class="seg">${SCREENS.map(({ id }) =>
+    `<div class="mock-layout"><div class="mock-left">
+     <div role="radiogroup" aria-label="Label design" class="seg">${SCREENS.map(({ id }) =>
         `<button role="radio" data-design="${id}" aria-checked="${id === design}" tabindex="${id === design ? 0 : -1}">Screen ${id}</button>`).join("")}</div>
      <p class="small muted" style="margin-bottom:1.5rem">${esc(s.about)}</p>
      <div class="phone">
@@ -723,6 +741,7 @@ function Mockup() {
        </div>
      </div>
      <p class="small muted" style="margin-top:1rem;text-align:center">“Paper Lanterns” by Wren Halloway is a made-up track. In the study, it was made with AI vocals and instrumentation and human-written lyrics.</p>
+     </div>
 
      <section class="results">
        <h2 class="h2">What participants said</h2>
@@ -738,7 +757,7 @@ function Mockup() {
          <li><strong>Every participant said learning how the track was made lowered their trust in the artist.</strong></li>
          <li><strong>People wanted specifics.</strong> The most common request was to see which parts AI made, with a details view or the artist's own explanation. Others asked for songwriting and composition credits, and whether AI was used for ideas or for the finished sound.</li>
        </ul>
-     </section>
+     </section></div>
 
      <section class="card">
        <h2 class="h2">What does this label tell you?</h2>
@@ -749,23 +768,27 @@ function Mockup() {
 
 function Updates() {
   return pageShell("Updates", "Changes to platform policies, newest first.",
-    `<ol class="timeline">${UPDATES.map(u => `<li>
-      <p class="small muted"><time>${esc(u.date)}</time></p>
-      <p class="display" style="font-size:1.25rem;line-height:1.75rem">${esc(u.platform)}</p>
-      <p class="relaxed" style="margin-top:.25rem">${esc(u.text)}</p>
-      <p class="small" style="margin-top:.25rem">Source: ${ext(...u.src)}</p></li>`).join("")}</ol>`);
+    [...new Set(UPDATES.map(u => u.date.slice(-4)))].map(year => `
+      <h2 class="h2 year">${year}</h2>
+      <ol class="update-grid">${UPDATES.filter(u => u.date.endsWith(year)).map(u => `<li>
+        <p class="small muted"><time>${esc(u.date)}</time></p>
+        <p class="display" style="font-size:1.25rem;line-height:1.75rem;margin-top:.125rem">${esc(u.platform)}</p>
+        <p class="relaxed" style="margin-top:.375rem">${esc(u.text)}</p>
+        <p class="small" style="margin-top:.5rem">Source: ${ext(...u.src)}</p></li>`).join("")}</ol>`).join(""));
 }
 
 function Sources() {
   const list = items => `<ul class="bullets">${items.map(([t, h]) => `<li>${h ? ext(t, h) : `<span>${esc(t)}</span>`}</li>`).join("")}</ul>`;
   return pageShell("Sources and About", "",
-    `<h2 class="h2">Platform sources</h2>${list(PLATFORM_SOURCES)}
-     <h2 class="h2" style="margin-top:3rem">Research sources</h2>${list(RESEARCH_SOURCES)}
+    `<h2 class="h2">Platform sources</h2><div class="src-columns">${list(PLATFORM_SOURCES)}</div>
+     <div class="src-split">
+     <div><h2 class="h2">Research sources</h2>${list(RESEARCH_SOURCES)}</div>
      <section class="about">
        <h2 class="h2">About</h2>
        <p class="relaxed" style="margin-top:.75rem">Made by Zhihanna Liu, a Stanford student, based on a literature review for Shane Culloty at the McCoy Family Center for Ethics.</p>
        <p style="margin-top:.75rem">Contact: <a href="mailto:zhihannaliu@stanford.edu" class="link">zhihannaliu@stanford.edu</a></p>
-     </section>`);
+     </section>
+     </div>`);
 }
 
 /* ---------- router ---------- */
