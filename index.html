@@ -79,11 +79,6 @@ main.home { padding-top: 3.5rem; padding-bottom: 3.5rem; }
 }
 .btn-primary:hover { opacity: .9; }
 .form-btn { margin-top: 1.25rem; }
-.placeholder {
-  border-radius: .25rem; background: var(--accent); color: var(--accent-foreground);
-  padding: .125rem .375rem; font-size: .875rem; line-height: 1.25rem;
-}
-
 /* Home */
 .hero-text { margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.625; }
 .section { margin-top: 4rem; }
@@ -161,24 +156,26 @@ table.dist-table { min-width: 760px; }
 .stance-labeled { background: oklch(93% .04 165); color: oklch(36% .08 165); }
 .stance-none { background: oklch(93% .005 85); color: oklch(40% .01 60); }
 .stance-ai-first { background: oklch(93% .04 290); color: oklch(40% .1 290); }
-.stance-filter { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.stance-filter { margin-top: 1.25rem; display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) { .stance-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .stance-filter { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 .stance-filter button {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 2.5rem; padding: .375rem .875rem;
-  border: 1px solid var(--border); border-radius: 9999px; font-size: .9375rem; transition: border-color .15s;
+  display: flex; flex-direction: column; align-items: stretch; gap: .5rem; text-align: left;
+  padding: .875rem 1rem 1rem; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--background); transition: border-color .15s, background-color .15s;
 }
 .stance-filter button:hover { border-color: var(--primary); }
-.stance-filter button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
-.stance-filter .n { font-weight: 600; }
-.stance-filter .dot { width: .625rem; height: .625rem; border-radius: 9999px; padding: 0; }
+.stance-filter button[aria-pressed="true"] { border-color: var(--primary); background: oklch(96% .025 165); box-shadow: inset 0 0 0 1px var(--primary); }
+.sf-top { display: flex; align-items: center; gap: .5rem; }
+.sf-name { font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.stance-filter .n { margin-left: auto; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1; }
+.sf-about { font-size: .875rem; line-height: 1.4; color: var(--muted-foreground); }
+.stance-filter .dot { flex: none; width: .75rem; height: .75rem; border-radius: 9999px; }
 .stance-filter .dot.stance-banned { background: oklch(55% .15 25); }
 .stance-filter .dot.stance-restricted { background: oklch(70% .13 75); }
 .stance-filter .dot.stance-labeled { background: var(--primary); }
 .stance-filter .dot.stance-none { background: oklch(70% .01 60); }
 .stance-filter .dot.stance-ai-first { background: oklch(55% .12 290); }
-.stance-key { margin: 1rem 0 0; display: grid; gap: .375rem; font-size: .875rem; }
-.stance-key div { display: flex; align-items: baseline; gap: .625rem; }
-.stance-key dt { flex: none; width: 7.5rem; }
-.stance-key dd { margin: 0; color: var(--muted-foreground); }
 .ns { color: var(--muted-foreground); font-style: italic; }
 .src-list > li + li { margin-top: .25rem; }
 
@@ -550,7 +547,7 @@ const RESEARCH_SOURCES = [
   ["Neu, M. (2026). AI slop coming for music. Reprtoir.", "https://www.reprtoir.com/blog/ai-slop-music"],
   ["U.S. Attorney's Office, SDNY (2024). North Carolina musician charged with music streaming fraud aided by AI.", "https://www.justice.gov/usao-sdny/pr/north-carolina-musician-charged-music-streaming-fraud-aided-artificial-intelligence"],
   ["U.S. Attorney's Office, SDNY (2026). North Carolina man pleads guilty to music streaming fraud aided by AI.", "https://www.justice.gov/usao-sdny/pr/north-carolina-man-pleads-guilty-music-streaming-fraud-aided-artificial-intelligence-0"],
-  ["Weedon, François & Ponak (2026). AI slop and the information ecosystem. Columbia SIPA. [Link missing in literature review]", null],
+  ["Weedon, François & Ponak (2026). AI slop and the information ecosystem. Columbia SIPA.", null],
   ["Chen, J. (2026). The 'TRAIN Act': Forcing transparency in AI training data. Berkeley Technology Law Journal Blog.", "https://btlj.org/2026/05/the-train-act-forcing-transparency-in-ai-training-data/"],
   ["Office of Senator Chris Coons (2026). NO FAKES Act fact sheet.", "https://www.coons.senate.gov/wp-content/uploads/media/doc/no_fakes_act_one-pager.pdf"],
 ];
@@ -560,7 +557,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const ext = (text, href) => `<a href="${esc(href)}" target="_blank" rel="noreferrer" class="link">${esc(text)}</a>`;
 const ns = (t = "Not stated in our source") => `<span class="ns">${esc(t)}</span>`;
 const cell = v => v === null ? ns() : (typeof v === "object" ? ns(v.ns) : esc(v));
-const placeholder = t => `<span class="placeholder">[Placeholder: ${esc(t)}]</span>`;
 const pageShell = (title, lede, body, cls = "") =>
   `<main${cls ? ` class="${cls}"` : ""}><h1 class="display page-title">${esc(title)}</h1>${lede ? `<div class="lede">${lede}</div>` : ""}<div class="body">${body}</div></main>`;
 
@@ -645,7 +641,7 @@ const srcList = sources => `<ul class="src-list">${sources.map(s => `<li>${ext(.
 function Compare() {
   const shown = POLICIES.filter(p => stanceFilter === "all" || p.stance === stanceFilter);
   const count = id => POLICIES.filter(p => p.stance === id).length;
-  const filters = [{ id: "all", name: "All", n: POLICIES.length }, ...STANCES.map(s => ({ ...s, n: count(s.id) }))];
+  const filters = [{ id: "all", name: "All", about: "Show every platform.", n: POLICIES.length }, ...STANCES.map(s => ({ ...s, n: count(s.id) }))];
   const rows = shown.map(p => `<tr>
     <th scope="row">${esc(p.platform)}<div class="stance-cell">${badge(p.stance)}</div></th>
     <td>${cell(p.label)}</td><td>${cell(p.disclose)}</td><td>${cell(p.money)}</td><td>${cell(p.report)}</td>
@@ -662,9 +658,9 @@ function Compare() {
      <p class="muted" style="margin-top:.5rem">How ${POLICIES.length} music services treat fully AI-generated music. Choose a group to filter the table.</p>
      <div class="stance-filter" role="group" aria-label="Filter platforms by stance">${filters.map(f => `
        <button type="button" data-stance="${f.id}" aria-pressed="${f.id === stanceFilter}">
-         ${f.id === "all" ? "" : `<span class="dot stance-${f.id}"></span>`}${esc(f.name)} <span class="n">${f.n}</span>
+         <span class="sf-top">${f.id === "all" ? "" : `<span class="dot stance-${f.id}"></span>`}<span class="sf-name">${esc(f.name)}</span><span class="n">${f.n}</span></span>
+         <span class="sf-about">${esc(f.about)}</span>
        </button>`).join("")}</div>
-     <dl class="stance-key">${STANCES.map(s => `<div><dt>${badge(s.id)}</dt><dd>${esc(s.about)}</dd></div>`).join("")}</dl>
 
      <div class="table-wrap" style="margin-top:1.5rem"><table class="policy-table">
        <thead><tr><th scope="col">Platform</th><th scope="col">How AI tracks are labeled</th><th scope="col">Must uploaders disclose AI use?</th><th scope="col">Payouts &amp; recommendations</th><th scope="col">How can listeners report or filter?</th><th scope="col">Source (link)</th><th scope="col">Date checked</th></tr></thead>
